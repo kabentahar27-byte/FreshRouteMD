@@ -35,6 +35,8 @@ try {
     `Full catalog: ${first.resources.length} resources in ${Math.round(elapsed)}ms including source pacing.`,
   );
   assert.equal(first.schema_version, 2);
+  assert.equal(first.resources.find(r => r.name === 'Uproar Church')?.zip, '21117');
+  assert(!first.resources.some(r => /Bmore Kind Pet Food Bank/i.test(r.name)));
   assert.ok(first.resources.length > 0);
   for (const r of first.resources) {
     assert.equal(r.provenance[0].date_imported, first.imported_at);

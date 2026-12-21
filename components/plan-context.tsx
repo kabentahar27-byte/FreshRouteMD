@@ -30,7 +30,7 @@ export type Grocery = {
   packageAmount?: string;
   packageMeasure?: string;
 };
-export type SavedResource = Resource & { savedAt: string; checks: string[] };
+export type SavedResource = Resource & { confirmedPickup?: string; savedAt: string; checks: string[] };
 export type Plan = {
   version: 3;
   householdSize: number;
@@ -42,7 +42,7 @@ export type Plan = {
     amount: string;
     unit: string;
   }[];
-  meals: { recipeId: string; servings: number; methodId: string }[];
+  meals: { day?: string; recipeId: string; servings: number; methodId: string }[];
   travel: {
     mode: string;
     maxMiles: string;
@@ -162,7 +162,7 @@ export function PlanNotice() {
       {es
         ? 'Se guarda automáticamente en este navegador. Puedes exportarlo o borrarlo desde Preferencias.'
         : 'Saved automatically in this browser. You can export it or clear it from Preferences.'}{' '}
-      <Link href="/FreshRouteMD/plan">{es ? 'Ver mi plan' : 'View my plan'}</Link>
+      <Link href="/plan">{es ? 'Ver mi plan' : 'View my plan'}</Link>
     </p>
   );
 }

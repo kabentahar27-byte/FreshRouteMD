@@ -1,4 +1,7 @@
 'use client';
+import InstallApp from './install-app';
+import {ReadableSource,Availability} from './availability';
+import {callUrl,contactPage} from '@/lib/public-contact.mjs';
 import Link from 'next/link';
 
 import { requestCoarseLocation, roundedLocation } from '@/lib/location';
@@ -11,6 +14,8 @@ import {
   ShieldCheck,
   ArrowRight,
   SlidersHorizontal,
+  Utensils,
+  ShoppingBasket,
 } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -20,8 +25,12 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@/components/ui/sheet';
+function selectedLabel(mode:string, language:string){return mode==='online'?(language==='es'?'Ver detalles':'View details'):(language==='es'?'Disponibilidad y detalles':'Check availability & details')}
 import { useLanguage } from './language-context';
 import Header from './header';
+import OutcomeFeedback from './outcome-feedback';
+import ProviderSchedule from './provider-schedule';
+import { countLocalEvent } from '@/lib/local-events';
 import PlanJourney from './plan-journey';
 import Footer from './footer';
 import ResourceMap from './resource-map';
@@ -33,7 +42,7 @@ import {
   displayDate,
   type Resource,
 } from '@/lib/resources';
-import { phoneKey } from '@/lib/data-utils.mjs';
+
 import { useDirectory } from '@/hooks/use-directory';
 import { usePlan, PlanNotice } from './plan-context';
 import TravelPreferences from './travel-preferences';
@@ -42,12 +51,12 @@ import { visitQuestions } from '@/lib/visit-checklist.mjs';
 import { locateAddress, type AddressMatch } from '@/lib/geocoder';
 const PAGE_SIZE = 24;
 const quickTypes = [
-  'All resources',
+  'Free food assistance',
   'Food Pantry',
-  'SNAP-Authorized Retailer',
+  'Paid retailers',
   'Community Meal / Soup Kitchen',
 ];
-export default function Finder() {
+export default function Finder({ home = false }: { home?: boolean }) {
   const { t, language } = useLanguage();
   const { plan, setPlan, saveResource, ready: planReady } = usePlan();
   const {
@@ -76,7 +85,10 @@ export default function Finder() {
     places['owings mills'].coordinates;
   const location =
     temporaryArea?.label || plan.area?.label || 'Owings Mills, MD';
-  const category = plan.finder.category,
+  const category =
+      plan.finder.category === 'All resources'
+        ? 'Free food assistance'
+        : plan.finder.category,
     withPhone = plan.finder.withPhone,
     service = plan.finder.service,
     sort = plan.finder.sort,
@@ -172,6 +184,7 @@ export default function Finder() {
   }
   function search(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
+    countLocalEvent('food_search');
     resultsHeading.current?.focus();
     resultsHeading.current?.scrollIntoView({ block: 'start' });
     requestSequence.current++;
@@ -199,6 +212,16 @@ export default function Finder() {
       return;
     }
     if (/^\d{5}$/.test(q)) {
+      if (!data.length && loading) {
+        setMessage('Food listings are loading. Please try again shortly.');
+        return;
+      }
+      if (!data.length && error) {
+        setMessage(
+          'Food listings are unavailable. Please retry the directory.',
+        );
+        return;
+      }
       const inZip = data.filter((r) => r.zip === q && r.coordinates);
       if (!inZip.length) {
         setQuery(q);
@@ -298,7 +321,7 @@ export default function Finder() {
     setPlan((p) => ({
       ...p,
       finder: {
-        category: 'All resources',
+        category: 'Free food assistance',
         withPhone: false,
         service: 'all',
         sort: 'distance',
@@ -314,26 +337,37 @@ export default function Finder() {
   return (
     <>
       <Header />
-      <main id="main" className="forest-finder">
+      <main
+        id="main"
+        className={`forest-finder${home ? ' relaunch-home' : ''}`}
+      >
         <section className="finder-intro">
           <h1>
             {t('Find food.')}
             <br />
-            <em>{t('Plan your next meal.')}</em>
+            <em>
+              {t(home ? 'Eat well. Stress less.' : 'Plan your next meal.')}
+            </em>
           </h1>
           <p>
             {t(
-              'Maryland food resources and meal planning based on your ingredients, kitchen and budget.',
+              home
+                ? 'Free food resources and affordable meal ideas across Maryland.'
+                : 'Maryland food resources and meal planning based on your ingredients, kitchen and budget.',
             )}
           </p>
         </section>
-        <PlanJourney current="food" />
-        <PlanNotice />
+        {!home && <PlanJourney current="food" />}
+        {!home && <PlanNotice />}
         <section className="search-zone" aria-labelledby="finder-title">
           <h2 id="finder-title">{t('Find food near you.')}</h2>
           <form className="forest-search" onSubmit={search}>
             <label>
-              {t('Location or resource')}
+              {t(
+                home
+                  ? 'Enter your ZIP code or community'
+                  : 'Location or resource',
+              )}
               <input
                 placeholder={t(
                   'ZIP, community, resource name or listed address',
@@ -342,11 +376,46 @@ export default function Finder() {
                 onChange={(e) => setInput(e.target.value)}
               />
             </label>
-            <button type="submit" className="primary" disabled={!planReady}>
-              {t('Find food')} <ArrowRight size={18} />
+            <button
+              type="submit"
+              className="primary"
+              disabled={
+                !planReady ||
+                (loading && !data.length && /^\d{5}$/.test(input.trim()))
+              }
+            >
+              {t(home ? 'Find food near me' : 'Find food')}{' '}
+              <ArrowRight size={18} />
             </button>
           </form>
-          <TravelPreferences />
+          {loading && !data.length && (
+            <p className="supporting" role="status">
+              {t('Food listings are loading. Please try again shortly.')}
+            </p>
+          )}
+          {home && (
+            <nav
+              className="home-actions"
+              aria-label={t('Meal and budget options')}
+            >
+              <Link className="secondary" href="/meals">
+                <Utensils size={20} aria-hidden="true" />
+                {t('Make a meal with what I have')}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link className="secondary" href="/budget">
+                <ShoppingBasket size={20} aria-hidden="true" />
+                {t('Eat healthy on a budget')}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </nav>
+          )}
+          {home && <PlanNotice />}
+          {home && <InstallApp />}
+          <details className="advanced-filters">
+            <summary>{t('Travel preferences (optional)')}</summary>
+            <TravelPreferences />
+          </details>
           <p className="supporting">
             {language === 'es'
               ? 'Los recursos se ordenan por distancia aproximada y los filtros que eliges. El inventario, las dietas y el acceso no están verificados; confirma los requisitos con cada proveedor.'
@@ -369,7 +438,7 @@ export default function Finder() {
             {language === 'es'
               ? 'Tu comunidad o código postal y los filtros se guardan en este navegador. Las ubicaciones de dirección y navegador solo se usan durante esta visita.'
               : 'Your community or ZIP and filters are saved in this browser. Address and browser locations are only used during this visit.'}{' '}
-            <Link href="/FreshRouteMD/privacy">{t('Privacy')}</Link>
+            <Link href="/privacy">{t('Privacy')}</Link>
           </p>
           <div className="categories">
             {quickTypes.map((c) => (
@@ -387,7 +456,7 @@ export default function Finder() {
             <summary>
               <SlidersHorizontal size={18} />
               {t('Filters')}{' '}
-              {category !== 'All resources' ||
+              {category !== 'Free food assistance' ||
               radius !== '25' ||
               withPhone ||
               service !== 'all'
@@ -401,7 +470,10 @@ export default function Finder() {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
-                  <option value="All resources">{t('All resources')}</option>
+                  <option value="Free food assistance">
+                    {t('Free food assistance')}
+                  </option>
+                  <option value="Paid retailers">{t('Paid retailers')}</option>
                   {categories.map((c) => (
                     <option key={c} value={c}>
                       {t(c)}
@@ -521,7 +593,9 @@ export default function Finder() {
                 'Official listings are refreshed hourly by GitHub Actions when source services are available. Hours, eligibility and stock must be confirmed with the provider. No stock feed is connected.',
               )}
             </p>
-            <Link href="/FreshRouteMD/data-sources">{t('Sources & dates')} ↗</Link>
+            <Link href="/data-sources">
+              {t('Sources & dates')} ↗
+            </Link>
           </div>
         </aside>
         <div className="status-message" role="status" aria-live="polite">
@@ -577,7 +651,11 @@ export default function Finder() {
               : ''}
           </p>
           <div className="cards" aria-busy={loading}>
-            {error && data.length === 0 ? (
+            {loading && data.length === 0 ? (
+              <p className="notice" role="status">
+                {t('Food listings are loading. Please try again shortly.')}
+              </p>
+            ) : error && data.length === 0 ? (
               <div className="empty-state" role="alert">
                 <h3>{t('Resources couldn’t load')}</h3>
                 <p>
@@ -585,7 +663,7 @@ export default function Finder() {
                     'Please retry or use the official directory linked below.',
                   )}
                 </p>
-                <button className="primary" onClick={load}>
+                <button className="primary" onClick={load} disabled={loading}>
                   {t('Retry')}
                 </button>
               </div>
@@ -634,8 +712,9 @@ export default function Finder() {
                       <p className="card-hours">
                         <Clock size={17} />
                         {r.hours ||
-                          t('Hours not supplied — verify with provider')}
+                          t('Hours not supplied. Verify with provider')}
                       </p>
+                      <ProviderSchedule resource={r} stale={stale} />
                       <p className="card-eligibility">
                         <Users size={17} />
                         {r.eligibility ||
@@ -648,16 +727,60 @@ export default function Finder() {
                           : ''}
                       </p>
                       <p className="supporting">
-                        {t(quality(r))} · {r.provenance[0].source_name}
+                        {t(quality(r))} · {r.provenance[0].source_name} ·{' '}
+                        {t('Imported')}:{' '}
+                        {displayDate(r.provenance[0].date_imported)}
                       </p>
                     </div>
                     <div className="resource-action">
+                      {callUrl(r.phone) && (
+                        <a
+                          className="secondary"
+                          href={callUrl(r.phone)!}
+                          onClick={() => countLocalEvent('contact_open')}
+                        >
+                          {t('Call')} {r.phone}
+                        </a>
+                      )}
+                      <div
+                        className="card-travel"
+                        aria-label={t('Get directions')}
+                      >
+                        {(['walking', 'transit', 'driving'] as const).map(
+                          (mode) => {
+                            const directions = travelDirections(r, mode);
+                            return (
+                              directions && (
+                                <a
+                                  key={mode}
+                                  href={directions}
+                                  onClick={() =>
+                                    countLocalEvent('directions_open')
+                                  }
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={t(mode) + ': ' + r.name}
+                                >
+                                  {t(mode)} ↗
+                                </a>
+                              )
+                            );
+                          },
+                        )}
+                      </div>
+                      <a
+                        href={contactPage(r, language==='es').href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {contactPage(r,language==='es').label} ↗
+                      </a>
                       <button
                         className="secondary"
                         onClick={() => openResource(r)}
-                        aria-label={`${t('View details')}: ${r.name}`}
+                        aria-label={`${selectedLabel(r.serviceMode,language)}: ${r.name}`}
                       >
-                        {t('View details')} <ArrowRight size={17} />
+                        {selectedLabel(r.serviceMode,language)} <ArrowRight size={17} />
                       </button>
                     </div>
                   </article>
@@ -700,6 +823,30 @@ export default function Finder() {
             </nav>
           )}
         </section>
+        <aside className="help-panel">
+          <div>
+            <h2>{t('Need food assistance now?')}</h2>
+            <p>
+              {t(
+                'Confirm options through the Maryland Food Bank directory or 211 Maryland.',
+              )}
+            </p>
+            <div className="location-actions">
+              <a
+                href="https://mdfoodbank.org/find-food/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Maryland Food Bank ↗
+              </a>
+              <a href="https://211md.org/" target="_blank" rel="noreferrer">
+                211 Maryland ↗
+              </a>
+              <a href="tel:211">{t('Call 211')}</a>
+            </div>
+          </div>
+        </aside>
+        {!loading && <OutcomeFeedback kind="food" />}
         <section className="optional-map">
           <h2>{t('Optional map')}</h2>
           <p>
@@ -723,28 +870,6 @@ export default function Finder() {
             </div>
           )}
         </section>
-        <aside className="help-panel">
-          <div>
-            <h2>{t('Need food assistance now?')}</h2>
-            <p>
-              {t(
-                'Confirm options through the Maryland Food Bank directory or 211 Maryland.',
-              )}
-            </p>
-            <div className="location-actions">
-              <a
-                href="https://mdfoodbank.org/find-food/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Maryland Food Bank ↗
-              </a>
-              <a href="https://211md.org/" target="_blank" rel="noreferrer">
-                211 Maryland ↗
-              </a>
-            </div>
-          </div>
-        </aside>
       </main>
       <Footer />
       <Sheet
@@ -783,9 +908,9 @@ export default function Finder() {
                 <p className="supporting">
                   {t('Source information is shown in its original language.')}
                 </p>
-                <p>{selected.description}</p>
+                <p>{selected.description}</p>{selected.serviceMode==='in-person' && <Availability key={selected.id} resource={selected}/>}
                 <p className="source-notice">
-                  {t('Stock unknown — contact provider before visiting.')}
+                  {t('Stock unknown. Contact provider before visiting.')}
                 </p>
                 <section>
                   <h3>{t('Location')}</h3>
@@ -804,6 +929,10 @@ export default function Finder() {
                   <p className="supporting">
                     {t('Published schedule. Not live availability.')}
                   </p>
+                  <ProviderSchedule
+                    resource={selected}
+                    stale={stale || selectionNotice === 'missing'}
+                  />
                 </section>
                 <section>
                   <h3>{t('Eligibility & visit instructions')}</h3>
@@ -825,9 +954,7 @@ export default function Finder() {
                   <p>{selected.notes}</p>
                   {selected.provenance.map((p, i) => (
                     <div className="provenance-entry" key={i}>
-                      <a href={p.source_url} target="_blank" rel="noreferrer">
-                        {p.source_name} ↗
-                      </a>
+                      <ReadableSource source={p} />
                       <p className="supporting">
                         {t('Imported')}: {displayDate(p.date_imported)}
                         <br />
@@ -844,7 +971,7 @@ export default function Finder() {
                         {p.verification_scope || t('Not supplied')}
                       </p>
                       {p.license_url && (
-                        <Link href="/FreshRouteMD/data-sources#county-disclaimer">
+                        <Link href="/data-sources#county-disclaimer">
                           {t('County disclaimer & attribution')}
                         </Link>
                       )}
@@ -853,7 +980,7 @@ export default function Finder() {
                 </section>
                 {selected.conflicts.length > 0 && (
                   <section>
-                    <h3>{t('Source differences — verify directly')}</h3>
+                    <h3>{t('Source differences (verify directly)')}</h3>
                     {selected.conflicts.map((c, i) => (
                       <p key={i}>
                         <strong>{c.field}:</strong> {c.alternate} ·{' '}
@@ -917,13 +1044,44 @@ export default function Finder() {
                       ? 'Ocultarlo es una preferencia tuya; no cambia la información oficial. Puedes restaurarlo con Restablecer.'
                       : 'Hiding is your preference; it does not change official information. Restore it with Reset.'}
                   </p>
-                  <Link className="underlined" href="/FreshRouteMD/plan">
+                  <Link className="underlined" href="/plan">
                     {t('My plan')} →
                   </Link>
                   <p className="supporting">
                     {t(
                       'Saving a resource does not add ingredients or mark groceries acquired. Up to 30 resources can be saved.',
                     )}
+                  </p>
+                </section>
+                <section>
+                  <h3>{t('Incorrect information?')}</h3>
+                  <p>
+                    {t(
+                      'Contact the provider or source to correct this listing. Do not include personal details in public reports.',
+                    )}
+                  </p>
+
+                  <p>
+                    <a
+                      href={
+                        'https://github.com/kabentahar27-byte/FreshRouteMD/issues/new?title=' +
+                        encodeURIComponent(
+                          'Directory correction: ' + selected.name,
+                        ) +
+                        '&body=' +
+                        encodeURIComponent(
+                          'Listing ID: ' +
+                            selected.id +
+                            '\nSource: ' +
+                            contactPage(selected,language==='es').href +
+                            '\nPublic correction and official evidence: ',
+                        )
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t('Report incorrect information (GitHub)')} ↗
+                    </a>
                   </p>
                 </section>
                 <div className="detail-actions">
@@ -937,10 +1095,10 @@ export default function Finder() {
                       {t('Get directions')}
                     </a>
                   )}
-                  {selected.phone && (
+                  {callUrl(selected.phone) && (
                     <a
                       className="secondary"
-                      href={`tel:${phoneKey(selected.phone).slice(0, 10)}`}
+                      href={callUrl(selected.phone)!}
                     >
                       {t('Call')} {selected.phone}
                     </a>
@@ -948,7 +1106,7 @@ export default function Finder() {
                   {selected.serviceMode === 'online' && (
                     <a
                       className="primary"
-                      href={selected.provenance[0].source_url}
+                      href={contactPage(selected,language==='es').href}
                       target="_blank"
                       rel="noreferrer"
                     >

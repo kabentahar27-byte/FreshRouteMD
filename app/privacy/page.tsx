@@ -77,8 +77,10 @@ export default function Privacy() {
           addresses, browser information, security logs and access cookies.
           Host-managed sign-in may be required by the existing access
           configuration; FreshRoute itself does not add an account system. The
-          application has no advertising, analytics or visitor behavior tracking
-          code.
+          application has no advertising or remote analytics. Search, contact,
+          directions, recipe opens and saves, and optional outcome answers are
+          counted by event type in session storage, without identifiers or
+          search contents. These counts are never transmitted.
         </p>
         <p>
           <a href="https://openai.com/policies/privacy-policy/">
@@ -97,7 +99,7 @@ export default function Privacy() {
           providers directly for service questions.
         </p>
       </section>
-      <Link className="primary" href="/FreshRouteMD/profile">
+      <Link className="primary" href="/profile">
         Manage device data
       </Link>
     </InfoPage>

@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { useRef, useState } from 'react';
 import Header from './header';
+import { countLocalEvent } from '@/lib/local-events';
+import OutcomeFeedback from './outcome-feedback';
 import PlanJourney from './plan-journey';
 import Footer from './footer';
 import { useLanguage } from './language-context';
@@ -54,7 +56,25 @@ export default function MealPlanner() {
   const { language, t } = useLanguage(),
     es = language === 'es';
   const { plan, setPlan, ready } = usePlan();
-  const [setupOpen, setSetupOpen] = useState(true);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [mode, setMode] = useState(''),
+    [more, setMore] = useState(false),
+    [browse, setBrowse] = useState(false),
+    [confirmed, setConfirmed] = useState('');
+  const preview = browse || !plan.equipment.length;
+  const prefs = preview
+    ? { ...plan, equipment: equipment.map((e) => e[0]) }
+    : plan;
+  const quick = [
+    'canned-black-beans',
+    'canned-corn',
+    'canned-chickpeas',
+    'ready-rice',
+    'banana',
+    'rolled-oats',
+    'peanut-butter',
+    'whole-wheat-bread',
+  ];
   const [entry, setEntry] = useState(''),
     [entryError, setEntryError] = useState(''),
     [recipeId, setRecipeId] = useState(''),
@@ -71,11 +91,13 @@ export default function MealPlanner() {
     opener = useRef<HTMLElement | null>(null);
   const validServing =
     /^\d+$/.test(servings) && Number(servings) >= 1 && Number(servings) <= 12;
-  const suggestions = suggestRecipes(plan),
+  const suggestions = suggestRecipes(prefs).filter(
+      (x) => !mode || x.methods.some((m) => m.id === mode),
+    ),
     recipe = recipes.find((r) => r.id === recipeId),
     evaluation =
       recipe && validServing
-        ? evaluateRecipe(recipe, { ...plan, householdSize: Number(servings) })
+        ? evaluateRecipe(recipe, { ...prefs, householdSize: Number(servings) })
         : null;
   const method = evaluation?.methods.find((m) => m.id === methodId);
   const scaled =
@@ -88,19 +110,23 @@ export default function MealPlanner() {
     const r = recipes.find((x) => x.id === id)!;
     const saved = plan.meals.find((m) => m.recipeId === id);
     const count = saved?.servings || plan.householdSize;
+    setConfirmed('');
     setRecipeId(id);
     setServings(String(count));
     const methods = evaluateRecipe(r, {
-      ...plan,
+      ...prefs,
       householdSize: count,
     }).methods;
     setMethodId(
-      methods.some((m) => m.id === saved?.methodId)
-        ? saved!.methodId
-        : methods[0]?.id || '',
+      methods.some((m) => m.id === mode)
+        ? mode
+        : methods.some((m) => m.id === saved?.methodId)
+          ? saved!.methodId
+          : methods[0]?.id || '',
     );
     opener.current = event.currentTarget;
     dialog.current?.showModal();
+    countLocalEvent('recipe_open');
   }
   function add(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -122,20 +148,20 @@ export default function MealPlanner() {
     setEntryError('');
   }
   const priceHidden = plan.onlyAffordable
-    ? suggestRecipes({ ...plan, onlyAffordable: false }).filter(
+    ? suggestRecipes({ ...prefs, onlyAffordable: false }).filter(
         (x) =>
           x.budgetConflict === false &&
-          evaluateRecipe(x.recipe, plan).budgetConflict,
+          evaluateRecipe(x.recipe, prefs).budgetConflict,
       )
     : [];
   const excluded = recipes
-    .map((r) => evaluateRecipe(r, plan))
+    .map((r) => evaluateRecipe(r, prefs))
     .filter((r) => !r.compatible);
   return (
     <>
       <Header />
       <main id="main" className="app-main task-page">
-        <h1>{t('Choose a meal')}</h1>
+        <h1>{es ? 'Prepara una comida' : 'Make a Meal'}</h1>
         <p className="lead">
           {es
             ? 'Empieza con lo que tienes. Elige una receta y planifica las compras que faltan.'
@@ -143,34 +169,27 @@ export default function MealPlanner() {
         </p>
         <PlanJourney current="meals" />
         <PlanNotice />
-        <p className="notice">
-          {es
-            ? 'Diez recetas sencillas según tu cocina. Añade una comida para crear tu lista de compras; los precios son desconocidos hasta que los ingreses.'
-            : 'Ten simple recipes matched to your kitchen. Add a meal to build your grocery list; prices stay unknown until you enter them.'}
-        </p>
-        <button className="primary" onClick={showSuggestions} disabled={!ready}>
-          {es ? 'Ver sugerencias de comidas' : 'Show meal suggestions'} (
-          {suggestions.length})
-        </button>
         {ready && (
           <>
-            <details className="calm-panel workflow-section ingredient-setup">
-              <summary>
-                {es ? 'Ingredientes que tienes' : 'Ingredients you have'} ·{' '}
-                {plan.ingredients.length} {es ? 'seleccionados' : 'selected'}
-              </summary>
+            <section className="calm-panel workflow-section ingredient-setup">
+              <h2>{es ? '¿Qué tienes?' : 'What do you have?'}</h2>
               <p>
                 {es
-                  ? 'Opcional: marca lo que ya tienes para reducir la lista de compras.'
-                  : 'Optional: select what you already have to shorten your grocery list.'}
-              </p>
-              <p className="supporting">
-                {es
-                  ? 'Selecciona solo alimentos que tienes. Las cantidades disponibles no se conocen; comprueba que alcancen para las porciones elegidas.'
-                  : 'Select only food you have. Available quantities are unknown; check you have enough for your selected servings.'}
+                  ? 'Marca lo que tienes y comprueba las cantidades.'
+                  : 'Pick a few foods and check you have enough for your servings.'}
               </p>
               <div className="check-grid ingredient-options">
-                {Object.keys(ingredients).map((id) => (
+                {(more
+                  ? Object.keys(ingredients)
+                  : Array.from(
+                      new Set([
+                        ...quick,
+                        ...plan.ingredients.filter((id) =>
+                          Object.hasOwn(ingredients, id),
+                        ),
+                      ]),
+                    )
+                ).map((id) => (
                   <label key={id}>
                     <input
                       type="checkbox"
@@ -194,6 +213,19 @@ export default function MealPlanner() {
                   </label>
                 ))}
               </div>
+              <button
+                className="text-button"
+                aria-expanded={more}
+                onClick={() => setMore(!more)}
+              >
+                {more
+                  ? es
+                    ? 'Ver menos'
+                    : 'Show fewer'
+                  : es
+                    ? 'Todos los ingredientes'
+                    : 'All ingredients'}
+              </button>
               <form className="inline-form" onSubmit={add}>
                 <label className="stack-label">
                   {es ? 'Añadir otro ingrediente' : 'Add another ingredient'}
@@ -246,7 +278,22 @@ export default function MealPlanner() {
                     ))}
                 </div>
               )}
-            </details>
+              <label className="stack-label">
+                {es ? 'Preparación' : 'Cooking method'}
+                <select value={mode} onChange={(e) => setMode(e.target.value)}>
+                  <option value="">
+                    {es ? 'Cualquier método' : 'Any method'}
+                  </option>
+                  <option value="no-cook">
+                    {es ? 'Sin cocinar' : 'No cooking'}
+                  </option>
+                  <option value="microwave">
+                    {es ? 'Solo microondas' : 'Microwave only'}
+                  </option>
+                  <option value="stove">{es ? 'Estufa' : 'Stovetop'}</option>
+                </select>
+              </label>
+            </section>
             <details
               className="calm-panel workflow-section kitchen-setup"
               open={setupOpen}
@@ -266,8 +313,8 @@ export default function MealPlanner() {
               </p>
               <p className="supporting">
                 {es
-                  ? 'Selección rápida: tazón, cuchara, tenedor, abrelatas, tazas y cucharas medidoras.'
-                  : 'Quick selection: mixing bowl, spoon, fork, can opener, measuring cups and spoons.'}
+                  ? 'Selección rápida: tazón, cuchara, tenedor, abrelatas, colador, tazas y cucharas medidoras.'
+                  : 'Quick selection: mixing bowl, spoon, fork, can opener, strainer, measuring cups and spoons.'}
               </p>
               <button
                 className="secondary"
@@ -281,6 +328,7 @@ export default function MealPlanner() {
                         'spoon',
                         'fork',
                         'can-opener',
+                        'strainer',
                         'measuring-cup',
                         'measuring-spoon',
                       ]),
@@ -298,18 +346,47 @@ export default function MealPlanner() {
                 {suggestions.length})
               </button>
             </details>
+            {plan.equipment.length > 0 && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={browse}
+                  onChange={(e) => setBrowse(e.target.checked)}
+                />
+                {es
+                  ? 'Explorar también con otros utensilios'
+                  : 'Browse with other equipment too'}
+              </label>
+            )}
+            {preview && (
+              <p>
+                {es
+                  ? 'Confirma los utensilios al guardar.'
+                  : 'Browsing all equipment. Confirm the tools you need when saving.'}
+              </p>
+            )}
+            <button className="primary" onClick={showSuggestions}>
+              {es ? 'Ver recetas' : 'Show recipes'} ({suggestions.length})
+            </button>
+            <p>
+              <Link className="underlined" href="/learn">
+                {es
+                  ? 'Beneficios y seguridad alimentaria'
+                  : 'Food benefits and safety'}
+              </Link>
+            </p>
             <section
               className="workflow-section"
               aria-labelledby="suggestion-title"
             >
               <h2 id="suggestion-title" ref={results} tabIndex={-1}>
-                {es ? 'Recetas compatibles' : 'Compatible recipes'}{' '}
+                {es ? 'Ideas para comer' : 'Meal ideas'}{' '}
                 <span className="supporting">({suggestions.length})</span>
               </h2>
               <p className="supporting">
                 {es
-                  ? 'Primero las estimaciones completas dentro del presupuesto; después las desconocidas y las que lo exceden. Entre opciones comparables: menor costo conocido, menos ingredientes nuevos y menor tiempo. La coincidencia no confirma cantidades disponibles.'
-                  : 'Complete estimates within budget appear first, followed by unknown and over-budget estimates. Among comparable options: lower known cost, fewer missing ingredients, then less time. Ingredient matches do not confirm available quantities.'}
+                  ? 'Primero las estimaciones completas dentro del presupuesto; después las desconocidas y las que lo exceden. Entre opciones comparables: menor costo conocido, coincidencia con tu despensa, menos ingredientes nuevos y menor tiempo. La coincidencia no confirma cantidades disponibles.'
+                  : 'Complete estimates within budget appear first, followed by unknown and over-budget estimates. Among comparable options: lower known cost, a pantry match, fewer missing ingredients, then less time. Ingredient matches do not confirm available quantities.'}
               </p>
               <p className="notice">
                 {es
@@ -335,8 +412,9 @@ export default function MealPlanner() {
                       : 'The list supports up to 200 items. Remove unnecessary items before saving.'
                     : ''}
               </p>
+              {notice === 'saved' && <OutcomeFeedback kind="meal" />}
               {notice === 'saved' && (
-                <Link className="primary" href="/FreshRouteMD/plan">
+                <Link className="primary" href="/plan">
                   {es ? 'Revisar mi plan' : 'Review my plan'} →
                 </Link>
               )}
@@ -641,7 +719,7 @@ export default function MealPlanner() {
             <ul className="ingredient-list">
               {scaled.map((i) => (
                 <li key={i.id}>
-                  {quantityText(i.quantity, i.unit, language)} —{' '}
+                  {quantityText(i.quantity, i.unit, language)}:{' '}
                   {ingredientName(i.id, language)}
                   <span>
                     {missing.some((m) => m.id === i.id)
@@ -660,6 +738,28 @@ export default function MealPlanner() {
                 ? 'La información del producto y la contaminación cruzada son desconocidas. Revisa todas las etiquetas; no es una garantía para alergias.'
                 : 'Product information and cross-contact are unknown. Check all labels; this is not an allergy guarantee.'}
             </p>
+            <p className="notice">
+              {recipe.ingredients.some((i) =>
+                ['canned-chickpeas', 'canned-black-beans'].includes(i.id),
+              )
+                ? es
+                  ? 'Puedes intercambiar garbanzos y frijoles negros enlatados listos para comer en igual cantidad.'
+                  : 'Swap equal amounts of drained, ready-to-eat canned chickpeas and black beans.'
+                : recipe.ingredients.some((i) => i.id === 'banana')
+                  ? es
+                    ? 'Puedes cambiar cada plátano por media taza de puré de manzana listo para comer al final.'
+                    : 'Try half a cup of ready-to-eat applesauce instead of each banana at the end.'
+                  : recipe.id === 'corn-tuna-wrap'
+                    ? es
+                      ? 'Puedes usar jugo de lima en vez de limón en igual cantidad.'
+                      : 'Replace lemon juice with an equal amount of lime juice.'
+                    : es
+                      ? 'Puedes usar aceite de canola en lugar de aceite de oliva.'
+                      : 'Try canola oil in place of olive oil.'}{' '}
+              {es
+                ? 'Verifica etiquetas y alergias. La lista y el costo usan la receta original.'
+                : 'Check labels and allergens. Lists and costs use the original recipe.'}
+            </p>
             {method && (
               <>
                 <h3>{es ? 'Preparación' : 'Preparation'}</h3>
@@ -672,6 +772,22 @@ export default function MealPlanner() {
                     })
                     .join(', ')}
                 </p>
+                {method.equipment.some(
+                  (id) => !plan.equipment.includes(id),
+                ) && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={confirmed === method.id}
+                      onChange={(e) =>
+                        setConfirmed(e.target.checked ? method.id : '')
+                      }
+                    />
+                    {es
+                      ? 'Tengo estos utensilios. Añadirlos a mi cocina al guardar.'
+                      : 'I have these tools. Add them to my kitchen when saving.'}
+                  </label>
+                )}
                 <ol className="recipe-steps">
                   {method.steps.map((step, i) => (
                     <li key={i}>{localized(step, language)}</li>
@@ -690,8 +806,8 @@ export default function MealPlanner() {
               rel="noreferrer"
             >
               {es
-                ? 'Guía de seguridad del USDA (inglés)'
-                : 'USDA food safety guidance'}{' '}
+                ? 'Guía de FoodSafety.gov (inglés)'
+                : 'FoodSafety.gov guidance'}{' '}
               ↗
             </a>
             <p className="supporting">
@@ -706,10 +822,24 @@ export default function MealPlanner() {
             )}
             <button
               className="primary"
-              disabled={!validServing || !method || !evaluation?.compatible}
+              disabled={
+                !validServing ||
+                !method ||
+                !evaluation?.compatible ||
+                (confirmed !== method.id &&
+                  method.equipment.some((id) => !plan.equipment.includes(id)))
+              }
               onClick={() => {
                 const next = transferRecipe(
-                  plan,
+                  {
+                    ...plan,
+                    equipment: [
+                      ...new Set([
+                        ...plan.equipment,
+                        ...(method?.equipment ?? []),
+                      ]),
+                    ],
+                  },
                   recipe,
                   Number(servings),
                   methodId,
@@ -719,6 +849,7 @@ export default function MealPlanner() {
                   return;
                 }
                 setPlan(next);
+                countLocalEvent('recipe_save');
                 setNotice('saved');
                 dialog.current?.close();
               }}
@@ -732,7 +863,7 @@ export default function MealPlanner() {
                 ? 'Repetir esta acción actualiza esta receta sin duplicarla. No marca alimentos como adquiridos.'
                 : 'Repeating this updates this recipe without duplicating it. It does not mark food as acquired.'}
             </p>
-            <Link className="secondary" href="/FreshRouteMD/budget">
+            <Link className="secondary" href="/budget">
               {t('Plan your spending')} →
             </Link>
           </>

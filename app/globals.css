@@ -4455,13 +4455,13 @@ dialog select {
 }
 @media (max-width: 760px) {
   .site-header .task-nav {
-    grid-template-columns: repeat(5, minmax(104px, 1fr));
-    overflow-x: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
     padding: 4px;
     font-size: 16px !important;
   }
   .site-header .task-nav a {
-    min-height: 64px;
+    min-height: 44px;
   }
   html {
     scroll-padding-top: 224px;
@@ -4558,3 +4558,57 @@ textarea,
     display: none;
   }
 }
+
+.relaunch-home .finder-intro {
+  padding-bottom: 20px;
+  border-bottom: 0;
+}
+.relaunch-home .search-zone {
+  padding-top: 12px;
+}
+.relaunch-home .forest-search {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.relaunch-home .forest-search > label:first-child {
+  grid-column: auto;
+}
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 28px;
+}
+.home-actions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-height: 52px;
+  height: auto;
+  white-space: normal;
+}
+.home-actions a svg {
+  flex-shrink: 0;
+}
+.home-actions a svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .relaunch-home .forest-search,
+  .home-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-travel { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.card-travel a, .resource-action > a { min-height: 44px; display: inline-flex; align-items: center; }
+.resource-action { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+@media (max-width: 760px) { .resource-action { align-items: stretch; } }
+
+.local-feedback {
+  margin-block: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.local-feedback .location-actions { flex-wrap: wrap; }

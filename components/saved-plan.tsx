@@ -1,4 +1,6 @@
 'use client';
+import {ReadableSource} from './availability';
+import {callUrl} from '@/lib/public-contact.mjs';
 import Link from 'next/link';
 
 import Header from './header';
@@ -17,6 +19,7 @@ import {
 } from './meal-planner';
 import { groceryTotals } from '@/lib/plan-model.mjs';
 import { travelDirections, travelModes } from '@/lib/travel.mjs';
+import FoodWeek from './food-week';
 import SavedMeals from './saved-meals';
 import GroceryCoverage from './grocery-coverage';
 export default function SavedPlan() {
@@ -45,7 +48,7 @@ export default function SavedPlan() {
     <>
       <Header />
       <main id="main" className="app-main task-page saved-plan">
-        <h1>{es ? 'Mi plan' : 'My plan'}</h1>
+        <h1>{es ? 'Mi semana' : 'My Week'}</h1>
         <p className="lead">
           {es
             ? 'Tus comidas, compras y consideraciones para la visita, en un solo lugar.'
@@ -65,7 +68,7 @@ export default function SavedPlan() {
             <button className="secondary" disabled={!ready} onClick={download}>
               {es ? 'Exportar texto' : 'Export text'}
             </button>
-            <Link className="underlined" href="/FreshRouteMD/profile">
+            <Link className="underlined" href="/profile">
               {es
                 ? 'Preferencias y datos del dispositivo'
                 : 'Preferences and device data'}
@@ -74,6 +77,7 @@ export default function SavedPlan() {
         </div>
         {ready && (
           <>
+            <FoodWeek />
             <SavedMeals />
             <section className="calm-panel workflow-section">
               <h2>{es ? 'Lista de compras' : 'Grocery list'}</h2>
@@ -114,7 +118,7 @@ export default function SavedPlan() {
               {!plan.items.length && <p>{t('No groceries added yet.')}</p>}
               <p>
                 {t('Budget ($)')}:{' '}
-                {totals.budgetCents === null ? '—' : money(totals.budgetCents)}
+                {totals.budgetCents === null ? (es ? 'No disponible' : 'Not available') : money(totals.budgetCents)}
               </p>
               <p>
                 <strong>
@@ -125,7 +129,7 @@ export default function SavedPlan() {
                       : 'Incomplete subtotal'}
                   :{' '}
                   {totals.subtotalCents === null
-                    ? '—'
+                    ? (es ? 'No disponible' : 'Not available')
                     : money(totals.subtotalCents)}
                 </strong>
               </p>
@@ -144,7 +148,7 @@ export default function SavedPlan() {
                   ? 'Los precios son estimaciones tuyas. Excluye productos sin precio o cantidad válidos, impuestos, transporte y cargos. Confirma que las compras alcancen; los paquetes solo se calculan con el contenido que indicaste.'
                   : 'Prices are your estimates. Excludes items without valid prices or quantities, taxes, transportation and fees. Check purchases are sufficient; packages are calculated only from contents you entered.'}
               </p>
-              <Link className="underlined no-print" href="/FreshRouteMD/budget">
+              <Link className="underlined no-print" href="/budget">
                 {t('Plan your spending')} →
               </Link>
             </section>
@@ -183,7 +187,7 @@ export default function SavedPlan() {
                   ? 'La ruta, el costo y la duración del viaje no están verificados ni incluidos en el presupuesto. Elige indicaciones para consultar opciones externas.'
                   : 'Route, travel cost and duration are unverified and excluded from your budget. Choose directions to check external options.'}
               </p>
-              <Link className="underlined no-print" href="/FreshRouteMD/profile">
+              <Link className="underlined no-print" href="/profile">
                 {es
                   ? 'Editar preferencias de viaje'
                   : 'Edit travel preferences'}
@@ -226,7 +230,7 @@ export default function SavedPlan() {
                     <strong>{t('Cost')}:</strong>{' '}
                     {r.cost || t('Not confirmed by source')}
                   </p>
-                  <p>{r.phone || t('Not supplied')}</p>
+                  <p>{callUrl(r.phone) ? <a href={callUrl(r.phone)!}>{t("Call")} {r.phone}</a> : t("Not supplied")}</p>
                   <p>{r.notes}</p>
                   <p className="notice">
                     {es
@@ -239,14 +243,7 @@ export default function SavedPlan() {
                   </p>
                   {r.provenance.map((p, i) => (
                     <div className="source-lines" key={i}>
-                      <a
-                        className="underlined"
-                        href={p.source_url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {p.source_name} ↗
-                      </a>
+                      <ReadableSource source={p} />
                       <p>
                         {es ? 'Recuperado' : 'Retrieved'}: {p.date_imported}
                         <br />
@@ -262,7 +259,7 @@ export default function SavedPlan() {
                   ))}
                   {r.conflicts.length > 0 && (
                     <p>
-                      {t('Source differences — verify directly')}:{' '}
+                      {t('Source differences (verify directly)')}:{' '}
                       {r.conflicts
                         .map(
                           (c) =>
@@ -327,7 +324,7 @@ export default function SavedPlan() {
                   </div>
                 </article>
               ))}
-              <Link className="secondary no-print" href="/FreshRouteMD/find-food">
+              <Link className="secondary no-print" href="/find-food">
                 {t('Find food')} →
               </Link>
             </section>

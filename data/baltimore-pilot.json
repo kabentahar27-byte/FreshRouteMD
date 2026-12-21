@@ -1,0 +1,331 @@
+[
+  {
+    "id": "county-{4DBBBDC5-1A69-4023-AB9F-8E21BBAA71FA}",
+    "name": "Y Fresh Mart at the Y in Parkville",
+    "address": "8910 Waltham Woods Road",
+    "city": "Parkville",
+    "zip": "21234",
+    "phone": "410-663-1300",
+    "cost": null,
+    "hours": "Tue 4–7 pm, Wed 5:30–7:30 pm, Sat 10 am–1 pm",
+    "eligibility": "Everyone welcome, including nonmembers. Limit one visit per week.",
+    "notes": "Call the Y about holiday access.",
+    "sources": [
+      "https://ymaryland.org/communityhealth/freshmart",
+      "https://ymaryland.org/locations/parkvilley"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{F4E441A8-59F4-4508-A1EE-3BE50561F83C}",
+    "name": "Journey Church Thrive Pantry",
+    "address": "3319 Summit Avenue",
+    "city": "Parkville",
+    "zip": "21234",
+    "phone": "410-661-6388",
+    "cost": null,
+    "hours": "Wed 9 am–1 pm by appointment",
+    "eligibility": "Individuals and families in need. Call for an appointment.",
+    "notes": "Confirm the pickup entrance when booking.",
+    "sources": [
+      "https://journeychurchag.com/thrive-pantry"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "ccc",
+    "name": "Community Crisis Center",
+    "address": "725 Main Street",
+    "city": "Reisterstown",
+    "zip": "21136",
+    "phone": "410-526-7111",
+    "cost": null,
+    "hours": "Mon 5–7 pm, Sat 9–11 am",
+    "eligibility": "Maryland residents meeting income guidelines. Household questions, no ID or referral required.",
+    "notes": "Drive-through. Weather closures possible. Ask about limited home delivery in Reisterstown, Owings Mills or Glyndon.",
+    "sources": [
+      "https://communitycrisiscenterinc.org/i-need-help/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{3F0A4B6B-5C99-4E2B-8917-11B61C2C6EDF}",
+    "name": "Community Assistance Network Community Choice Pantry",
+    "address": "7900 E Baltimore Street",
+    "city": "Baltimore",
+    "zip": "21224",
+    "phone": "410-285-4674",
+    "cost": null,
+    "hours": "Mon, Wed, Thu, Fri 9–10:45 am and 1–2:45 pm",
+    "eligibility": "Income-qualified Baltimore County households. Check signup documents on the pantry page.",
+    "notes": "Bring bags. One adult shops. Sign in before session ends. Capacity or weather can shorten service.",
+    "sources": [
+      "https://www.canconnects.org/food-pantry",
+      "https://www.canconnects.org/office-locations",
+      "https://static.wixstatic.com/media/bc52ba_d47ec2e73df348bd8acd1da88945c62f~mv2.png"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [
+      [
+        "2026-12-23",
+        "2026-12-25"
+      ],
+      [
+        "2026-12-30",
+        "2027-01-01"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "id": "county-{6AE71268-0436-4A83-8E19-E90987D98B5B}",
+    "name": "Reisterstown United Methodist Church Food Pantry",
+    "address": "308 Main Street",
+    "city": "Reisterstown",
+    "zip": "21136",
+    "phone": "410-833-5440",
+    "cost": "Free",
+    "hours": "Sat 8:30–10:30 am",
+    "eligibility": "Monthly. Bring ID showing Reisterstown, Owings Mills, Glyndon or Finksburg residence.",
+    "notes": "Dale Chambers Community Center basement via rear ramp. Limited parking. Phone is church office.",
+    "sources": [
+      "https://rumcweb.org/serve/food-pantry/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{08FF3526-F0EF-4485-8852-FEA4DA076B0F}",
+    "name": "Agape Christian Church Food Pantry",
+    "address": "100 E Timonium Road",
+    "city": "Timonium",
+    "zip": "21093",
+    "phone": "410-252-4255",
+    "cost": "Free",
+    "hours": "Third Sat 11 am–12:30 pm",
+    "eligibility": "Open to anyone needing food. Regular walk-ins welcome. Special events may require registration.",
+    "notes": "Choose option 2 for assistance.",
+    "sources": [
+      "https://www.theagapechristianchurch.org/food-pantry"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{0F4FB4E2-024F-42FA-88FD-A79BBDAF6E3C}",
+    "name": "Our Lady of Hope Food Pantry",
+    "address": "1727 Lynch Road",
+    "city": "Dundalk",
+    "zip": "21222",
+    "phone": "410-284-6600",
+    "cost": null,
+    "hours": "First and third Tue 10 am–noon",
+    "eligibility": null,
+    "notes": "Pick up at the rectory. Call the shared parish number to confirm requirements.",
+    "sources": [
+      "https://shmstr.org/service-ministry"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{D15172F7-F8AD-490E-B8C8-0F9F573CAD51}",
+    "name": "St. Rita Food Pantry",
+    "address": "2903 Dunleer Road",
+    "city": "Dundalk",
+    "zip": "21222",
+    "phone": "410-284-6600",
+    "cost": null,
+    "hours": "Second and fourth Tue 9–11 am",
+    "eligibility": null,
+    "notes": "Pick up at the rectory. Call the shared parish number to confirm requirements.",
+    "sources": [
+      "https://shmstr.org/service-ministry"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{3CF94A8F-F733-4FB7-97AC-E7239F6DB2C0}",
+    "name": "Southwest Emergency Services",
+    "address": "1201 Maple Avenue",
+    "city": "Arbutus",
+    "zip": "21227",
+    "phone": "410-247-8154",
+    "cost": null,
+    "hours": "Mon, Wed, Fri 9–11:30 am",
+    "eligibility": "Pantry open to all.",
+    "notes": "Use the Shelbourne Road entrance near Maple Avenue.",
+    "sources": [
+      "https://sweshelps.org/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [
+      [
+        "2026-12-23",
+        "2027-01-01"
+      ]
+    ],
+    "events": [],
+    "reopens": "2027-01-04"
+  },
+  {
+    "id": "ccbc-catonsville",
+    "name": "CCBC Catonsville Student Pantry",
+    "address": "800 South Rolling Road",
+    "city": "Catonsville",
+    "zip": "21228",
+    "phone": "443-840-2222",
+    "cost": "Free",
+    "hours": "Mon–Fri 8:30 am–4:30 pm during office operations",
+    "eligibility": "CCBC students. Up to five items per visit.",
+    "notes": "Student Engagement, Barn. Ask the main line about locker signup and campus access.",
+    "sources": [
+      "https://www.ccbcmd.edu/Student-Life/Student-Support/Food-resources/index.html",
+      "https://www.ccbcmd.edu/About/Contact/Locations/pages/CCBC-Catonsville.html",
+      "https://www.ccbcmd.edu/Programs-and-Courses/Catalog/pages/Academic-Calendars.html"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [
+      [
+        "2026-12-24",
+        "2027-01-03"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "id": "ccbc-essex",
+    "name": "CCBC Essex Student Pantry",
+    "address": "7201 Rossville Boulevard",
+    "city": "Baltimore",
+    "zip": "21237",
+    "phone": "443-840-2222",
+    "cost": "Free",
+    "hours": "Mon–Fri 8:30 am–4:30 pm during office operations",
+    "eligibility": "CCBC students. Up to five items per visit.",
+    "notes": "Student Engagement, Robert and Eleanor Romadka College Center (ROMA). Ask the main line about locker signup and campus access.",
+    "sources": [
+      "https://www.ccbcmd.edu/Student-Life/Student-Support/Food-resources/index.html",
+      "https://www.ccbcmd.edu/About/Contact/Locations/pages/CCBC-Essex.html",
+      "https://www.ccbcmd.edu/Programs-and-Courses/Catalog/pages/Academic-Calendars.html"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [
+      [
+        "2026-12-24",
+        "2027-01-03"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "id": "ccbc-dundalk",
+    "name": "CCBC Dundalk Student Pantry",
+    "address": "7200 Sollers Point Road",
+    "city": "Baltimore",
+    "zip": "21222",
+    "phone": "443-840-2222",
+    "cost": "Free",
+    "hours": "Mon–Fri 8:30 am–4:30 pm during office operations",
+    "eligibility": "CCBC students. Up to five items per visit.",
+    "notes": "Student Engagement, Alvin and Mary Lloyd College Center (LOYD). Ask the main line about locker signup and campus access.",
+    "sources": [
+      "https://www.ccbcmd.edu/Student-Life/Student-Support/Food-resources/index.html",
+      "https://www.ccbcmd.edu/About/Contact/Locations/pages/CCBC-Dundalk.html",
+      "https://www.ccbcmd.edu/Programs-and-Courses/Catalog/pages/Academic-Calendars.html"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [
+      [
+        "2026-12-24",
+        "2027-01-03"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "id": "county-{962DE811-FF38-4CB4-BCF5-3CDBDFB469BB}",
+    "name": "Perry Hall United Methodist Church Food Pantry",
+    "address": "9515 Belair Road",
+    "city": "Nottingham",
+    "zip": "21236",
+    "phone": "410-256-1897",
+    "cost": null,
+    "hours": "Wed, Fri, Sat 9 am–noon by appointment",
+    "eligibility": "Appointment required. Call for eligibility.",
+    "notes": "Use the pantry line to arrange pickup.",
+    "sources": [
+      "https://perryhallumc.org/missions/",
+      "https://perryhallumc.org/contact-us/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{1BD20FE0-C0BA-40B6-82CA-23A6DA5169EF}",
+    "name": "Assistance Center of Towson Churches",
+    "address": "116 W Pennsylvania Avenue",
+    "city": "Towson",
+    "zip": "21204",
+    "phone": "410-296-4855",
+    "cost": null,
+    "hours": "Mon–Fri 10 am–2 pm, also Wed 4–7 pm for groceries",
+    "eligibility": "Groceries every two weeks for residents of listed service ZIPs. Check provider map.",
+    "notes": "Downtown grocery pickup. Weekday lunch service is at a different site.",
+    "sources": [
+      "https://www.actcserves.org/actc-services/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{BD599475-975E-46FA-A97B-96E950177F10}",
+    "name": "Bridgeway Community Cupboard",
+    "address": "11301 Red Run Boulevard",
+    "city": "Owings Mills",
+    "zip": "21117",
+    "phone": "410-992-5832",
+    "cost": null,
+    "hours": "First Sat 9:30–11:30 am",
+    "eligibility": "For people in need. Confirm intake requirements.",
+    "notes": "Owings Mills/Reisterstown campus. Confirm ZIP with the church before travel.",
+    "sources": [
+      "https://www.bridgeway.cc/cupboard",
+      "https://www.bridgeway.cc/omr"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "community-cc",
+    "name": "Community Christian Church The Pantry",
+    "address": "8009 Corporate Drive",
+    "city": "Nottingham",
+    "zip": "21236",
+    "phone": "410-933-8330",
+    "cost": null,
+    "hours": null,
+    "eligibility": null,
+    "notes": "Use Receive Help on the provider page or call the church. Confirm the pickup location and time before traveling.",
+    "sources": [
+      "https://communitycc.net/pantry/"
+    ],
+    "reviewedAt": "2026-12-20",
+    "closures": [],
+    "events": []
+  }
+]

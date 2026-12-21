@@ -1,1 +1,2 @@
-export function usePathname(){return window.location.pathname.replace(/\/$/,'')||'/FreshRouteMD/'}
+import { routePath } from '../lib/app-path';
+export function usePathname(){return routePath(window.location.pathname)}

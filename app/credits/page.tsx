@@ -30,7 +30,7 @@ export default function Credits() {
           </li>
         </ul>
         <p>
-          <Link href="/FreshRouteMD/third-party-notices.txt">
+          <Link href="/third-party-notices.txt">
             Read the complete generated third-party notice inventory
           </Link>
           . This includes installed transitive and development dependencies;
@@ -64,7 +64,7 @@ export default function Credits() {
         <p>
           Government and nonprofit factual sources, per-record provenance and
           the required Baltimore County notice are on{' '}
-          <Link href="/FreshRouteMD/data-sources">Data Sources & Methodology</Link>. Optional
+          <Link href="/data-sources">Data Sources & Methodology</Link>. Optional
           address lookup uses the U.S. Census Bureau’s documented geocoder. Its
           estimated coordinates do not establish property boundaries or service
           eligibility.

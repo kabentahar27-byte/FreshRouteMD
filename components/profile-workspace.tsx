@@ -57,7 +57,7 @@ export default function ProfileWorkspace() {
             </p>
           )}
           <div className="location-actions">
-            <Link className="secondary" href="/FreshRouteMD/plan">
+            <Link className="secondary" href="/plan">
               {es ? 'Exportar mi plan primero' : 'Export my plan first'}
             </Link>
             <button
@@ -104,7 +104,7 @@ export default function ProfileWorkspace() {
                 Object.keys(localStorage)
                   .filter((k) => k.startsWith('freshroute-'))
                   .forEach((k) => localStorage.removeItem(k));
-                window.location.assign('/FreshRouteMD/profile');
+                window.location.assign('/profile');
               } catch {
                 setClearError(true);
                 dialog.current?.close();

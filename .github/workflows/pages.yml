@@ -23,14 +23,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --ignore-scripts
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Restore last sourced snapshot
         run: node scripts/import-resources.mjs --offline
       - name: Refresh government resource listings
         run: node scripts/import-resources.mjs
         continue-on-error: true
-      - run: npm run build:pages
+      - name: Verify data and application
+        run: |
+          node tests/resource-integrity.mjs
+          npm test
+          npm run typecheck
       - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm run build:pages
+        env:
+          FRESHROUTE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages

@@ -236,7 +236,9 @@ check(
     };
     const found = suggestRecipes(p);
     assert.equal(found[0].recipe.id, oats.id);
-    assert.equal(found.at(-1).recipe.id, yogurt.id);
+    assert.deepEqual(found.slice(-2).map(x=>x.recipe.id),[yogurt.id,'peanut-yogurt']);
+    assert.ok(found.slice(-2).every(x=>x.cost.status==='over'));
+    assert.ok(found.slice(0,-2).every(x=>x.cost.status!=='over'));
     assert.deepEqual(found, suggestRecipes(p));
   },
 );
@@ -439,6 +441,41 @@ check(
     assert.equal(data.length, 3);
   },
 );
+check('free food and paid retailers require distinct filters', () => {
+  const row = {
+    name: 'Fixture',
+    address: '',
+    city: '',
+    zip: '',
+    services: [],
+    phone: null,
+    coordinates: null,
+  };
+  const data = [
+    { ...row, id: 'pantry', resource_types: ['Food Pantry'] },
+    {
+      ...row,
+      id: 'retailer',
+      resource_types: ['SNAP-Authorized Retailer', 'Grocery Store'],
+    },
+    { ...row, id: 'market', resource_types: ['Farmers Market'] },
+    {
+      ...row,
+      id: 'mixed',
+      resource_types: ['Food Pantry', 'SNAP-Authorized Retailer'],
+    },
+  ];
+  assert.deepEqual(
+    relevantResources(data, { category: 'Free food assistance' }).map(
+      (r) => r.id,
+    ),
+    ['pantry', 'mixed'],
+  );
+  assert.deepEqual(
+    relevantResources(data, { category: 'Paid retailers' }).map((r) => r.id),
+    ['retailer', 'market', 'mixed'],
+  );
+});
 check(
   'exports contain every saved meal, required tools, warnings and travel considerations in both languages',
   () => {

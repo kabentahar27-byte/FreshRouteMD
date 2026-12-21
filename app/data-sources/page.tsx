@@ -1,3 +1,4 @@
+import { foodFallbacks } from '@/lib/food-fallbacks.mjs';
 import Link from 'next/link';
 import InfoPage from '@/components/info-page';
 import { countyDisclaimer } from '@/lib/county-notice.mjs';
@@ -10,7 +11,7 @@ export default function Page() {
       <section>
         <h2>The sourced directory</h2>
         <p>
-          Food-pantry records come from Baltimore County Government. Retailer
+          Pantry listings use Baltimore County data and selected provider pages. Retailer
           records come from the USDA FNS SNAP Retailer Locator, filtered to
           Maryland. The app preserves original source wording, record
           identifiers, conflicts and missing information.
@@ -20,7 +21,7 @@ export default function Page() {
           low prices, WIC acceptance or stock. Pantry classification alone does
           not establish cost, eligibility or availability.
         </p>
-        <Link className="primary" href="/FreshRouteMD/find-food">
+        <Link className="primary" href="/find-food">
           Search the directory
         </Link>
         <p>
@@ -56,6 +57,18 @@ export default function Page() {
         </p>
       </section>
       <section>
+        <h2>Provider schedules and other food help</h2>
+        <p>
+          Pilot listings show published schedules. Call first about holiday
+          changes, access and availability. The directory hides pilot hours and
+          pickup windows when the snapshot is stale or the review reaches 30 days.
+        </p>
+        <p>
+          <a href={foodFallbacks.bank}>Maryland Food Bank food finder</a>
+          {' · '}
+          <a href={foodFallbacks.maryland211}>211 Maryland food assistance</a>
+          {' · '}Dial <a href="tel:211">211</a>
+        </p>
         <h2>What the dates mean</h2>
         <ul>
           <li>

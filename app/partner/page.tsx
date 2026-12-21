@@ -12,7 +12,7 @@ export default function Page() {
         FreshRoute can publish and automatically update real stock. Local edits
         cannot verify inventory.
       </p>
-      <Link className="primary" href="/FreshRouteMD/find-food">
+      <Link className="primary" href="/find-food">
         Find sourced food resources
       </Link>
     </InfoPage>

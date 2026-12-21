@@ -83,7 +83,7 @@ export default function SavedMeals() {
             <ul>
               {scaleIngredients(recipe, meal.servings).map((i) => (
                 <li key={i.id}>
-                  {quantityText(i.quantity, i.unit, language)} —{' '}
+                  {quantityText(i.quantity, i.unit, language)}:{' '}
                   {ingredientName(i.id, language)}
                 </li>
               ))}
@@ -104,7 +104,7 @@ export default function SavedMeals() {
               ))}
             </ol>
             <div className="location-actions no-print">
-              <Link className="underlined" href="/FreshRouteMD/meals#saved-meals">
+              <Link className="underlined" href="/meals#saved-meals">
                 {es ? 'Editar porciones o método' : 'Edit servings or method'}
               </Link>
               <button
@@ -135,7 +135,7 @@ export default function SavedMeals() {
           </p>
         </>
       )}
-      <Link className="secondary no-print" href="/FreshRouteMD/meals">
+      <Link className="secondary no-print" href="/meals">
         {t('Choose a meal')} →
       </Link>
       {plan.reviewNotes && (

@@ -10,7 +10,6 @@ import {
   Palette,
   X,
   ClipboardList,
-  Users,
   BookOpen,
 } from 'lucide-react';
 import LanguageToggle from './language-toggle';
@@ -43,8 +42,12 @@ export default function Header({
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (more.current && matchMedia('(max-width:760px)').matches)
-      more.current.open = false;
+    const mobile = matchMedia('(max-width:760px)');
+    const syncMenu = () => {
+      if (more.current && mobile.matches) more.current.open = false;
+    };
+    syncMenu();
+    mobile.addEventListener('change', syncMenu);
     try {
       const saved = JSON.parse(
         localStorage.getItem('freshroute-colors') || 'null',
@@ -58,6 +61,7 @@ export default function Header({
         );
       }
     } catch {}
+    return () => mobile.removeEventListener('change', syncMenu);
   }, []);
   function choose(name: string, color?: string) {
     setTheme(name);
@@ -71,18 +75,18 @@ export default function Header({
     } catch {}
   }
   const links = [
-    ['Find food', '/FreshRouteMD/find-food', Search],
-    ['Meal planner', '/FreshRouteMD/meals', Utensils],
-    ['My plan', '/FreshRouteMD/plan', ClipboardList],
-    ['Community', '/FreshRouteMD/community', Users],
-    ['Learn', '/FreshRouteMD/learn', BookOpen],
+    ['Find food', '/find-food', Search],
+    ['Make a Meal', '/meals', Utensils],
+    ['My Week', '/plan', ClipboardList],
+    ['Health & Benefits', '/learn', BookOpen],
   ] as const;
   const secondary = [
-    ['Plan your spending', '/FreshRouteMD/budget'],
-    ['About', '/FreshRouteMD/about'],
-    ['Sourced directory', '/FreshRouteMD/data-sources'],
-    ['Food preferences', '/FreshRouteMD/profile'],
-    ['Provider data', '/FreshRouteMD/partner'],
+    ['Community', '/community'],
+    ['Plan your spending', '/budget'],
+    ['About', '/about'],
+    ['Sourced directory', '/data-sources'],
+    ['Food preferences', '/profile'],
+    ['Provider data', '/partner'],
   ];
   return (
     <>
@@ -90,7 +94,7 @@ export default function Header({
         {t('Skip to content')}
       </a>
       <header className="site-header">
-        <Link className="brand" href="/FreshRouteMD/">
+        <Link className="brand" href="/">
           <Sprout size={25} />
           <span>
             FreshRoute <span className="brand-md">MD</span>
@@ -104,9 +108,11 @@ export default function Header({
           {links.map(([label, href, Icon]) => {
             const current =
               pathname === href ||
-              (href === '/FreshRouteMD/find-food' &&
-                (pathname === '/FreshRouteMD/' || pathname === '/FreshRouteMD/directory')) ||
-              (href === '/FreshRouteMD/plan' && pathname === '/FreshRouteMD/budget');
+              (href === '/find-food' &&
+                (pathname === '/' ||
+                  pathname === '/directory')) ||
+              (href === '/plan' &&
+                pathname === '/budget');
             return (
               <Link
                 key={href}
@@ -114,7 +120,8 @@ export default function Header({
                 className={current ? 'current' : ''}
                 aria-current={
                   current
-                    ? href === '/FreshRouteMD/plan' && pathname === '/FreshRouteMD/budget'
+                    ? href === '/plan' &&
+                      pathname === '/budget'
                       ? 'location'
                       : 'page'
                     : undefined

@@ -5,9 +5,12 @@ import {roundedLocation,requestCoarseLocation} from '../lib/location.ts';
 const snapshot=JSON.parse(fs.readFileSync('public/data/resources.json','utf8'));
 const report=JSON.parse(fs.readFileSync('public/data/import-report.json','utf8'));
 const rows=snapshot.resources;
-assert.equal(snapshot.schema_version,2);assert.equal(rows.length,report.unique_count);assert.equal(rows.length,3820);
+assert.ok(!rows.some(r=>/Bmore Kind Pet Food Bank/i.test(r.name)));
+for(const r of rows.filter(r=>r.id.startsWith('county-')))assert.ok(!r.zip||/^2[01]\d{3}$/.test(r.zip),r.name);
+assert.equal(report.input_count, Object.values(report.source_counts).reduce((n,c)=>n+c,0)+report.pilot.added);
+assert.equal(snapshot.schema_version,2);assert.equal(rows.length,report.unique_count);assert.ok(rows.length>1000);assert.equal(rows.filter(r=>r.schedule).length,report.pilot.locations);
 assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
-assert.equal(rows.reduce((n,r)=>n+r.provenance.length,0),report.input_count);
+assert.equal(rows.reduce((n,r)=>n+r.provenance.length,0),report.input_count-report.pilot.added+report.pilot.source_links);
 assert.equal(report.input_count-report.merged_count,rows.length);assert.equal(categories.length,11);
 for(const r of rows){validateResource(r);assert.notEqual(r.status,'sample');assert.ok(Array.isArray(r.conflicts));for(const p of r.provenance){assert.ok('source_record_id' in p);assert.ok('date_last_verified' in p);}if(r.id.startsWith('snap-')){assert.ok(r.resource_types.includes('SNAP-Authorized Retailer'));assert.ok(!r.resource_types.includes('Food Pantry'));assert.equal(r.hours,null);}if(r.serviceMode==='online')assert.equal(directionsUrl(r),null);}
 const a={...rows[0],name:'Example Pantry',address:'10 North Main Street',city:'Baltimore',phone:'410-555-0100',coordinates:[39.3,-76.6],provenance:[rows[0].provenance[0]],conflicts:[],hours:'First schedule'};

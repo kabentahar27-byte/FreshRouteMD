@@ -10,7 +10,7 @@ export default function RecipeCost({
     es = language === 'es';
   const amount =
     cost.subtotalCents === null
-      ? '—'
+      ? (es ? 'No disponible' : 'Not available')
       : new Intl.NumberFormat(es ? 'es-US' : 'en-US', {
           style: 'currency',
           currency: 'USD',

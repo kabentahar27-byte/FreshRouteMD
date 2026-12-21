@@ -1,4 +1,4 @@
-# FreshRoute MD — Third-party notices
+# FreshRoute MD | Third-party notices
 
 Generated from installed locked dependencies. Includes build tools and optional UI packages. Declarations are not legal certification. Preserve upstream notices and review missing entries.
 

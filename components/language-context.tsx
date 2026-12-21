@@ -2,6 +2,21 @@
 import { workflowWords } from './workflow-translations';
 import { createContext, useContext, useEffect, useState } from 'react';
 const words: Record<string, string> = {
+  'Free food assistance': 'Ayuda alimentaria gratuita',
+  'Paid retailers': 'Tiendas de pago',
+  'Travel preferences (optional)': 'Preferencias de viaje (opcional)',
+  'Make a Meal': 'Preparar una comida',
+  'My Week': 'Mi semana',
+  'Health & Benefits': 'Salud y beneficios',
+  walking: 'A pie',
+  transit: 'Transporte público',
+  driving: 'En automóvil',
+  'Call 211': 'Llamar al 211',
+  'Incorrect information?': '¿Información incorrecta?',
+  'Contact the provider or source to correct this listing. Do not include personal details in public reports.':
+    'Contacta al proveedor o a la fuente para corregir este registro. No incluyas datos personales en informes públicos.',
+  'Report incorrect information (GitHub)':
+    'Informar de datos incorrectos (GitHub)',
   'Rides from others': 'Alguien me lleva',
   'Food pantry assistance': 'Ayuda de despensas',
   'School meal programs': 'Programas de comidas escolares',
@@ -153,7 +168,7 @@ const words: Record<string, string> = {
     'Usa fuentes confiables de nutrición y asistencia alimentaria.',
   'Always check the actual product label for ingredients, allergens and nutrition. FreshRoute does not publish simulated product labels.':
     'Consulta la etiqueta real para ingredientes, alérgenos y nutrición. FreshRoute no publica etiquetas simuladas.',
-  'USDA MyPlate': 'MiPlato del USDA',
+  'Federal nutrition guidance (RealFood.gov)': 'Guía federal de nutrición (RealFood.gov)',
   'Maryland Food Bank food finder':
     'Buscador de alimentos de Maryland Food Bank',
   'Maryland SNAP information': 'Información sobre SNAP de Maryland',
@@ -210,6 +225,18 @@ const words: Record<string, string> = {
   Credits: 'Créditos',
   'Skip to content': 'Saltar al contenido',
   'Find food.': 'Encuentra alimentos.',
+  'Eat well. Stress less.': 'Come bien. Preocúpate menos.',
+  'Free food resources and affordable meal ideas across Maryland.':
+    'Recursos de alimentos gratuitos e ideas de comidas económicas en todo Maryland.',
+  'Enter your ZIP code or community': 'Ingresa tu código postal o comunidad',
+  'Find food near me': 'Encuentra alimentos cerca de mí',
+  'Meal and budget options': 'Opciones de comidas y presupuesto',
+  'Make a meal with what I have': 'Prepara una comida con lo que tengo',
+  'Eat healthy on a budget': 'Come saludable con un presupuesto',
+  'Food listings are loading. Please try again shortly.':
+    'Se está cargando el directorio de alimentos. Intenta de nuevo en breve.',
+  'Food listings are unavailable. Please retry the directory.':
+    'El directorio de alimentos no está disponible. Vuelve a intentarlo.',
   'Plan your next meal.': 'Planifica tu próxima comida.',
   'Find food resources, simple meals, and grocery costs in one place.':
     'Encuentra recursos alimentarios, comidas sencillas y costos de compras en un solo lugar.',
@@ -264,12 +291,12 @@ const words: Record<string, string> = {
     'Distancia en línea recta · no tiempo de viaje',
   'View details': 'Ver detalles',
   Online: 'En línea',
-  'Hours not supplied — verify with provider':
+  'Hours not supplied. Verify with provider':
     'Horario no publicado: confirma con el proveedor',
   'Eligibility and visit requirements not supplied.':
     'No se publicaron requisitos de elegibilidad y visita.',
   'Address not supplied': 'Dirección no publicada',
-  'Stock unknown — contact provider before visiting.':
+  'Stock unknown. Contact provider before visiting.':
     'Existencias desconocidas: contacta al proveedor antes de ir.',
   'Purchases are not free food assistance.':
     'Las compras no son asistencia alimentaria gratuita.',
@@ -312,7 +339,7 @@ const words: Record<string, string> = {
   Call: 'Llamar',
   'Source information is shown in its original language.':
     'La información de la fuente se muestra en su idioma original.',
-  'Source differences — verify directly':
+  'Source differences (verify directly)':
     'Diferencias entre fuentes: verifica directamente',
   'Visit official resource': 'Visitar recurso oficial',
   Imported: 'Importado',

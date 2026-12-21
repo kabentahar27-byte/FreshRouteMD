@@ -6,7 +6,7 @@ export default function About() {
     <InfoPage
       active="about"
       title="One less barrier to a meal."
-      lead="FreshRoute MD connects ingredients you have, a meal you can prepare, and a spending plan — alongside sourced food resources."
+      lead="FreshRoute MD connects ingredients you have, a meal you can prepare, and a spending plan alongside sourced food resources."
     >
       <section>
         <h2>What you can do</h2>
@@ -40,7 +40,7 @@ export default function About() {
           cross-contact remain unknown. Verify quantities, labels and
           preparation instructions.
         </p>
-        <Link href="/FreshRouteMD/data-sources">Sources and freshness</Link>
+        <Link href="/data-sources">Sources and freshness</Link>
       </section>
       <section>
         <h2>Student development and AI assistance</h2>
@@ -77,7 +77,7 @@ export default function About() {
           This remains a review prototype; contact listed providers directly
           about food services.
         </p>
-        <Link href="/FreshRouteMD/privacy">Privacy and device data</Link>
+        <Link href="/privacy">Privacy and device data</Link>
       </section>
     </InfoPage>
   );

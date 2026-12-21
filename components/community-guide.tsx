@@ -42,10 +42,10 @@ export default function CommunityGuide() {
             </li>
           </ol>
           <div className="location-actions">
-            <Link className="primary" href="/FreshRouteMD/find-food">
+            <Link className="primary" href="/find-food">
               {t('Find food')}
             </Link>
-            <Link className="secondary" href="/FreshRouteMD/plan">
+            <Link className="secondary" href="/plan">
               {es ? 'Mi plan' : 'My plan'}
             </Link>
           </div>
@@ -57,7 +57,7 @@ export default function CommunityGuide() {
               ? 'Contacta directamente al proveedor para confirmar servicios. FreshRoute no tiene publicaciones comunitarias, mensajes, informes de existencias ni un formulario de correcciones gestionado.'
               : 'Contact the provider directly to confirm services. FreshRoute has no community posts, messages, stock reports or staffed corrections form.'}
           </p>
-          <Link className="underlined" href="/FreshRouteMD/data-sources">
+          <Link className="underlined" href="/data-sources">
             {t('Data & methodology')} →
           </Link>
         </section>

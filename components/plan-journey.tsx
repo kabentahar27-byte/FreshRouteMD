@@ -13,7 +13,7 @@ export default function PlanJourney({
   const steps = [
     {
       id: 'food',
-      href: '/FreshRouteMD/find-food',
+      href: '/find-food',
       title: es ? 'Encuentra comida' : 'Find food',
       detail:
         ready && plan.resources.length
@@ -24,7 +24,7 @@ export default function PlanJourney({
     },
     {
       id: 'meals',
-      href: '/FreshRouteMD/meals',
+      href: '/meals',
       title: es ? 'Elige una comida' : 'Choose a meal',
       detail:
         ready && plan.meals.length
@@ -35,7 +35,7 @@ export default function PlanJourney({
     },
     {
       id: 'plan',
-      href: '/FreshRouteMD/plan',
+      href: '/plan',
       title: es ? 'Revisa tu plan' : 'Review your plan',
       detail: es
         ? 'Compras, presupuesto y exportación'

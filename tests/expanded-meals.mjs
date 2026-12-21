@@ -7,17 +7,24 @@ import {
   identifyIngredient,
 } from '../lib/meal-engine.mjs';
 import { emptyPlan, transferRecipe, isValidPlan } from '../lib/plan-model.mjs';
+assert.equal(
+  recipes.filter((r) => r.methods.some((m) => m.id === 'no-cook')).length,
+  16,
+);
+assert.equal(
+  recipes.filter((r) => r.methods.some((m) => m.id === 'microwave')).length,
+  7,
+);
 const additions = recipes.slice(4);
-assert.equal(additions.length, 6);
-assert.equal(new Set(recipes.map((r) => r.id)).size, 10);
-assert.deepEqual(additions.map((r) => r.methods[0].id).sort(), [
-  'microwave',
-  'microwave',
-  'no-cook',
-  'no-cook',
-  'stove',
-  'stove',
-]);
+assert.equal(additions.length, 21);
+assert.equal(new Set(recipes.map((r) => r.id)).size, 25);
+assert.deepEqual(
+  additions
+    .slice(0, 6)
+    .map((r) => r.methods[0].id)
+    .sort(),
+  ['microwave', 'microwave', 'no-cook', 'no-cook', 'stove', 'stove'],
+);
 const plan = {
   ...emptyPlan(),
   equipment: equipment.map((e) => e[0]),
@@ -81,5 +88,53 @@ assert.equal(
   false,
 );
 console.log(
-  'Six added meals: equipment, allergens, dietary restrictions, scaling, batching, persistence, owned ingredients, unknown prices and repeat transfers passed.',
+  'Twenty-one added meals: equipment, allergens, dietary restrictions, scaling, batching, persistence, owned ingredients, unknown prices and repeat transfers passed.',
+);
+
+import { weekDays, publishedTimes } from '../lib/food-week.mjs';
+const now = Date.parse('2026-12-21T02:00Z');
+assert.equal(weekDays(now)[0], '2026-12-20');
+const event = {
+  start: '2026-12-21T12:00-05:00',
+  end: '2026-12-21T13:00-05:00',
+};
+const schedule = {
+  status: 'published',
+  reviewedAt: '2026-12-20',
+  events: [event],
+  closures: [],
+};
+const snapshot = {
+  resources: [{ id: 'A', schedule }],
+  imported_at: new Date(now).toISOString(),
+};
+assert.deepEqual(publishedTimes(snapshot, 'A', now), [event]);
+assert.deepEqual(publishedTimes({ ...snapshot, stale: true }, 'A', now), []);
+assert.deepEqual(publishedTimes(snapshot, 'A', now + 7200001), []);
+for (const change of [
+  { status: 'last-known' },
+  { closures: [['2026-12-21', '2026-12-22']] },
+  { reviewedAt: '2026-11-01' },
+  { events: [{ ...event, start: '2026-12-20T10:00-05:00' }] },
+]) {
+  assert.deepEqual(
+    publishedTimes(
+      {
+        ...snapshot,
+        resources: [{ id: 'A', schedule: { ...schedule, ...change } }],
+      },
+      'A',
+      now,
+    ),
+    [],
+  );
+}
+const saved = transferRecipe(plan, tuna, 1, 'no-cook');
+saved.meals[0].day = '2026-12-22';
+assert.equal(
+  transferRecipe(saved, tuna, 2, 'no-cook').meals[0].day,
+  '2026-12-22',
+);
+console.log(
+  'Weekly plan date persistence, Eastern time, closure, stale and expiry checks passed.',
 );

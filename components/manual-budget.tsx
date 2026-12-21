@@ -66,7 +66,7 @@ export default function ManualBudget() {
                 {es
                   ? 'Los ingredientes o las compras cambiaron. Vuelve a guardar las comidas afectadas para actualizar la lista.'
                   : 'Ingredients or groceries changed. Save affected meals again to refresh the grocery list.'}{' '}
-                <Link href="/FreshRouteMD/meals#saved-meals">
+                <Link href="/meals#saved-meals">
                   {es ? 'Revisar comidas' : 'Review meals'}
                 </Link>
               </p>
@@ -100,7 +100,7 @@ export default function ManualBudget() {
                 {plan.items.length === 0 && (
                   <div className="empty-state">
                     <p>{t('No groceries added yet.')}</p>
-                    <Link className="secondary" href="/FreshRouteMD/meals">
+                    <Link className="secondary" href="/meals">
                       {t('Choose a meal')} →
                     </Link>
                   </div>
@@ -398,12 +398,12 @@ export default function ManualBudget() {
                   {totals.complete
                     ? t('Total groceries')
                     : es
-                      ? 'Subtotal con precio — incompleto'
-                      : 'Priced subtotal — incomplete'}
+                      ? 'Subtotal con precio (incompleto)'
+                      : 'Priced subtotal (incomplete)'}
                 </p>
                 <strong>
                   {totals.subtotalCents === null
-                    ? '—'
+                    ? (es ? 'No disponible' : 'Not available')
                     : money(totals.subtotalCents)}
                 </strong>
                 {plan.items.some(
@@ -462,10 +462,10 @@ export default function ManualBudget() {
                     ? 'Incluye las cantidades de compra con precios válidos, también los productos marcados como adquiridos. Excluye impuestos, transporte, cargos y otros gastos del hogar. No se proporcionan precios de demostración ni en tiempo real.'
                     : 'Includes explicitly priced purchase quantities, including items marked acquired. Excludes taxes, transportation, fees and other household expenses. No demo or live prices are supplied.'}
                 </p>
-                <Link className="primary" href="/FreshRouteMD/plan">
+                <Link className="primary" href="/plan">
                   {es ? 'Ver o imprimir mi plan' : 'View or print my plan'} →
                 </Link>
-                <Link className="underlined" href="/FreshRouteMD/meals">
+                <Link className="underlined" href="/meals">
                   {t('Choose a meal')}
                 </Link>
               </aside>

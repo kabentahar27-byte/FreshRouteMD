@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <InfoPage
       title="Terms of Use"
-      lead="A free informational resource—not a promise that food or a service is available."
+      lead="A free informational resource. It does not promise that food or a service is available."
     >
       <p>
         Updated October 23, 2026. Student-project draft; operator review
@@ -64,9 +64,9 @@ export default function Terms() {
         <p>
           Third-party websites, maps, geocoders and phone services have their
           own terms and privacy practices. Data permissions and required notices
-          appear on <Link href="/FreshRouteMD/data-sources">Data Sources & Methodology</Link>
+          appear on <Link href="/data-sources">Data Sources & Methodology</Link>
           ; software credits appear on{' '}
-          <Link href="/FreshRouteMD/credits">Credits & licenses</Link>.
+          <Link href="/credits">Credits & licenses</Link>.
         </p>
       </section>
       <section>
@@ -93,7 +93,7 @@ export default function Terms() {
         </p>
         <p>
           Changes will be posted here with a revised date. See the{' '}
-          <Link href="/FreshRouteMD/privacy">Privacy Policy</Link> for data handling. This
+          <Link href="/privacy">Privacy Policy</Link> for data handling. This
           draft is not legal advice.
         </p>
       </section>
