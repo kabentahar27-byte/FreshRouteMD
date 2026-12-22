@@ -346,5 +346,63 @@
     "reviewedAt": "2026-12-21",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{717661C2-5DE2-4E07-A018-30BBFCAE53AD}",
+    "name": "Deaf Shalom Zone Food Door",
+    "address": "1040 South Beechfield Avenue",
+    "city": "Baltimore",
+    "zip": "21229",
+    "phone": "410-242-6303",
+    "cost": "Free",
+    "hours": "Fri noon–3 pm per provider contact page and 211",
+    "eligibility": "Provider serves people in need, with a focus on Deaf and DeafBlind communities. 211 identifies Baltimore City as the service area; contact the provider about eligibility and documents.",
+    "notes": "Located in Baltimore City. The provider contact page lists a Sunday community meal at 1 pm; its about page also mentions Sunday pantry hours. Sunday grocery pickup is unconfirmed. Contact the provider to confirm Sunday service, holiday hours and pickup reservation requirements before travel. American Sign Language is listed by 211.",
+    "sources": [
+      "https://deafshalomzone.org/contact-us",
+      "https://deafshalomzone.org/about-us",
+      "https://search.211md.org/search/922b0871-ec5c-505a-b2c8-e46cd5ab65fe"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{15B0D935-E52A-4F51-8BAE-E6F9B24753B2}",
+    "name": "Holy Nativity Lutheran Church Food Pantry",
+    "address": "1200 Linden Avenue",
+    "city": "Arbutus",
+    "zip": "21227",
+    "phone": "410-242-9441",
+    "cost": "Free",
+    "hours": "Tue 3–5 pm",
+    "eligibility": "211 lists ZIP 21227 as the service area and requests photo ID and proof of address. Confirm eligibility before visiting.",
+    "notes": "Provider's current outreach page lists Tuesday pantry hours only. Saturday hours in the older county listing are unconfirmed. Call about holiday hours and intake.",
+    "sources": [
+      "https://www.holy-nativity.com/outreach/",
+      "https://search.211md.org/search/ffab627e-fc2a-51ea-bd45-fce9c536b0dc"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{0E0A132B-5091-4CB1-8A30-322CB547FB75}",
+    "name": "Victor's Vittles Food Pantry at Christus Victor Lutheran Church",
+    "address": "9833 Harford Road",
+    "city": "Parkville",
+    "zip": "21234",
+    "phone": "410-668-8089",
+    "cost": "Free",
+    "hours": "Sat 9–11 am per 211 and county listing",
+    "eligibility": "211 lists residents of ZIP codes 21234, 21236 and 21286, with photo ID and proof of residence.",
+    "notes": "The church's site confirms the address and phone; the 211 schedule was last assured August 2026. The pantry building is behind the church according to the county listing. Call before traveling to confirm the schedule, holiday exceptions and documents.",
+    "sources": [
+      "https://search.211md.org/search/851702fe-b885-5fb6-b503-33fc80e67648",
+      "https://www.christusvictoronline.org/"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
   }
 ]

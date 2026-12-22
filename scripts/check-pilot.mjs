@@ -26,6 +26,10 @@ const markers = {
   'www.actcserves.org': ['116 w', 'groceries'],
   'www.canconnects.org/food-pantry': ['10:45', '2:45'],
   'bncfoodbank.org/food-bank': ['443-791-9364', 'wednesday', 'registered'],
+  'deafshalomzone.org/about-us': ['food door', 'friday', 'sunday'],
+  'deafshalomzone.org/contact-us': ['food door', 'friday', 'community meal'],
+  'holy-nativity.com/outreach': ['holy nativity food pantry', 'tuesdays', '410'],
+  'christusvictoronline.org': ['668-8089', 'harford road'],
 };
 async function check(url) {
   try {
