@@ -404,5 +404,84 @@
     "reviewedAt": "2026-12-22",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{548A3238-8A1B-4859-893C-0FE58D337DD7}",
+    "name": "Saint Ursula Food Pantry",
+    "address": "8801 Harford Road",
+    "city": "Parkville",
+    "zip": "21234",
+    "phone": "410-665-0918",
+    "cost": "Free",
+    "hours": "Tue 9–11 am and Thu 2–4 pm by appointment; third Wed 9–11 am walk-in",
+    "eligibility": "Call to confirm service ZIP codes and intake requirements.",
+    "notes": "The third-Wednesday pickup is in the garage beside the rectory. Confirm holiday hours before traveling.",
+    "sources": [
+      "https://www.stursulaparish.org/food-pantry.html",
+      "https://www.stursulaparish.org/contact-us.html",
+      "https://search.marylandaccesspoint.211md.org/search/18d17efb-3ac2-5d42-be3d-65f5ca906bcc"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{1ACE63ED-56B2-4F79-920E-DA0FD766189A}",
+    "name": "St. Francis Episcopal Parish Community Pantry",
+    "address": "2216 Pot Spring Road",
+    "city": "Timonium",
+    "zip": "21093",
+    "phone": "410-252-4465",
+    "cost": "Free",
+    "hours": "Wed 6–7 pm except Pantry on the Go weeks; monthly drive-through on first Thu most months",
+    "eligibility": "Open to the community.",
+    "notes": "The free drive-through distribution starts at 3 pm while supplies last. The Little Food Pantry is accessible 24 hours at the Community Center entrance near the ramp; stock is unconfirmed. Call for the next distribution date and holiday access.",
+    "sources": [
+      "https://stfrancismd.org/nourish/",
+      "https://stfrancismd.org/connect/contact-us/",
+      "https://stfrancismd.org/nourish/pantry-on-the-go-food-distribution/",
+      "https://stfrancismd.org/nourish/free-little-food-pantry/"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{5AF23784-88EC-414D-8A37-4B1DC4C08FCB}",
+    "name": "St. Gabriel Catholic Church AID Food Pantry",
+    "address": "6950 Dogwood Road",
+    "city": "Windsor Mill",
+    "zip": "21244",
+    "phone": "443-328-3230",
+    "cost": "Free",
+    "hours": null,
+    "eligibility": "Call for an appointment. The church requests Maryland Food Bank Link2Feed registration with St. Gabriel selected and retention of the client ID.",
+    "notes": "The church does not publish pantry hours. A 211 listing gives the adjacent 6948 Dogwood Road address. Confirm pickup entrance, hours and documents by phone.",
+    "sources": [
+      "https://stgabrielch.org/foodpantry",
+      "https://search.211md.org/search/d214484b-517c-5ac2-a390-231d7d7ad667"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{BC2B553E-4EAB-4B3D-A153-888A795507CF}",
+    "name": "Mount Olive UMC Loaves and Fishes Pantry",
+    "address": "5115 Old Court Road",
+    "city": "Randallstown",
+    "zip": "21133",
+    "phone": "410-922-2853",
+    "cost": null,
+    "hours": "Mon and Wed 11 am–2 pm by appointment; community meal third Sat",
+    "eligibility": "Pantry and meal-day food distribution for people needing food assistance. Community meal open to the community.",
+    "notes": "Call to book pantry appointments and confirm food distribution time, cost and holiday access. Limited capacity is listed by the county.",
+    "sources": [
+      "https://www.mountoliveumcmd.org/ministries/loaves-and-fishes-at-mount-olive",
+      "https://mountoliveumcmd.org/"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
   }
 ]
