@@ -327,5 +327,24 @@
     "reviewedAt": "2026-12-20",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{6F3C679D-E831-41AE-9685-1A4229FE3561}",
+    "name": "Baltimore North Cluster Food Bank",
+    "address": "19401 Middletown Road",
+    "city": "Parkton",
+    "zip": "21120",
+    "phone": "443-791-9364",
+    "cost": "Free",
+    "hours": "Mon 10 am–noon, Wed 5–7 pm, Sat 10 am–noon",
+    "eligibility": "Baltimore County residents. First-time visitors must register and bring photo ID according to the 211 listing.",
+    "notes": "Call for holiday hours, registration and pickup details. The provider describes holiday food boxes for registered clients but does not publish a dated upcoming distribution window.",
+    "sources": [
+      "https://bncfoodbank.org/food-bank/",
+      "https://mch.211md.org/search/13638d21-8cad-5f7c-863d-5a613c0ce9f3"
+    ],
+    "reviewedAt": "2026-12-21",
+    "closures": [],
+    "events": []
   }
 ]

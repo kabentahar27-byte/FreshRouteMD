@@ -25,6 +25,7 @@ const markers = {
   'www.ccbcmd.edu/Student-Life': ['8:30', '4:30', 'dundalk'],
   'www.actcserves.org': ['116 w', 'groceries'],
   'www.canconnects.org/food-pantry': ['10:45', '2:45'],
+  'bncfoodbank.org/food-bank': ['443-791-9364', 'wednesday', 'registered'],
 };
 async function check(url) {
   try {
