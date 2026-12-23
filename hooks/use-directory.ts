@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { Resource } from '@/lib/resources';
-import { resourceProvider, validateSnapshot } from '@/lib/resource-provider';
+import { resourceProvider } from '@/lib/resource-provider';
 import {
   DIRECTORY_TTL,
-  MAX_STALE,
   applyDirectorySuccess,
   applyDirectoryFailure,
 } from '@/lib/directory-cache.mjs';
@@ -18,7 +17,6 @@ type State = {
   sequence: number;
   selectionNotice: string;
 };
-const key = 'freshroute-directory-cache-v2';
 export function useDirectory() {
   const [state, setState] = useState<State>({
     resources: [],
@@ -45,9 +43,6 @@ export function useDirectory() {
       const snapshot = await resourceProvider.list(controller.signal);
       if (sequence.current !== id) return;
       setState((s) => applyDirectorySuccess(s, snapshot, id) as State);
-      try {
-        localStorage.setItem(key, JSON.stringify(snapshot));
-      } catch {}
     } catch {
       if (sequence.current === id)
         setState((s) => applyDirectoryFailure(s, id) as State);
@@ -57,17 +52,10 @@ export function useDirectory() {
     }
   }
   useEffect(() => {
+    // Retire the older persistent directory cache. Keep only the current
+    // page's results for reference after a failed refresh.
     try {
-      const cached = validateSnapshot(
-        JSON.parse(localStorage.getItem(key) || 'null'),
-      );
-      if (Date.now() - Date.parse(cached.imported_at) <= MAX_STALE)
-        setState((s) => ({
-          ...s,
-          resources: cached.resources,
-          importedAt: cached.imported_at,
-          stale: true,
-        }));
+      localStorage.removeItem('freshroute-directory-cache-v2');
     } catch {}
     load();
     const check = () => {

@@ -437,10 +437,37 @@ check(
   'failure retains results and details; late responses cannot replace newer state',
   () => {
     const failed = applyDirectoryFailure(base, 2);
-    assert.equal(failed.resources, base.resources);
+    assert.deepEqual(failed.resources, base.resources);
     assert.equal(failed.selected, resource);
     assert.equal(failed.stale, true);
     assert.equal(failed.error, true);
+    const scheduled = {
+      ...resource,
+      hours: 'Published hours',
+      schedule: {
+        status: 'published',
+        reviewedAt: '2026-12-23',
+        sourceUrl: 'https://example.org/',
+        events: [
+          { start: '2027-01-02T10:00-05:00', end: '2027-01-02T12:00-05:00' },
+        ],
+        closures: [],
+      },
+    };
+    const stale = applyDirectoryFailure(
+      { ...base, resources: [scheduled], selected: scheduled },
+      2,
+    );
+    assert.equal(stale.resources[0].id, scheduled.id);
+    assert.equal(stale.resources[0].schedule.status, 'last-known');
+    assert.equal(stale.resources[0].schedule.events.length, 0);
+    assert.match(stale.selected.hours, /Last-known listing/);
+    assert.equal(stale.selected.schedule.events.length, 0);
+    const oldHours = applyDirectoryFailure(
+      { ...base, resources: [{ ...resource, hours: 'Old hours' }] },
+      2,
+    );
+    assert.equal(oldHours.resources[0].hours, null);
     assert.equal(applyDirectorySuccess(base, { resources: [] }, 1), base);
     assert.equal(applyDirectoryFailure(base, 1), base);
     assert.equal(
