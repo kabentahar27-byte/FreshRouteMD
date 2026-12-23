@@ -419,9 +419,9 @@
     "sources": [
       "https://www.stursulaparish.org/food-pantry.html",
       "https://www.stursulaparish.org/contact-us.html",
-      "https://search.marylandaccesspoint.211md.org/search/18d17efb-3ac2-5d42-be3d-65f5ca906bcc"
+      "https://www.foodhelpline.org/resources/st-ursula-pantry"
     ],
-    "reviewedAt": "2026-12-22",
+    "reviewedAt": "2026-12-23",
     "closures": [],
     "events": []
   },
@@ -539,6 +539,68 @@
       "https://search.211md.org/search/6c66b957-fdbd-5657-8f2c-8ca93cf69134"
     ],
     "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{C01FAF75-C578-4F56-9141-379C4C815667}",
+    "name": "Good Samaritan Food Pantry at Union Bethel AME Church",
+    "address": "8615 Church Lane",
+    "city": "Randallstown",
+    "zip": "21133",
+    "phone": "410-655-7125",
+    "cost": "Free",
+    "hours": "First Sat 10 am–noon; other pantry visits by appointment",
+    "eligibility": "The monthly giveaway is open to the community. Call for appointment requirements.",
+    "notes": "Bring bags. Rear parking is available. The January 2 indoor giveaway is scheduled while supplies last and may be canceled in bad weather. Confirm before traveling.",
+    "sources": [
+      "https://unionbethelamec.org/event/announcements"
+    ],
+    "reviewedAt": "2026-12-23",
+    "closures": [],
+    "events": [
+      {
+        "start": "2027-01-02T10:00-05:00",
+        "end": "2027-01-02T12:00-05:00"
+      }
+    ]
+  },
+  {
+    "id": "county-{7F164E0C-D141-4DFC-B33E-B3361A151B62}",
+    "name": "Helping Hands Food Pantry at Salem United Methodist Church",
+    "address": "7901 Bradshaw Road",
+    "city": "Upper Falls",
+    "zip": "21156",
+    "phone": "410-592-2226",
+    "cost": "Free",
+    "hours": "Mon, Wed, Fri 10 am–noon by appointment",
+    "eligibility": "211 lists Baltimore County residents. Two directory listings disagree on whether photo ID and proof of address are required; confirm by phone.",
+    "notes": "Located on the lower level of Salem House. Leave a message to request assistance and confirm holiday or weather closures and accessible entrance. No dated holiday distribution has been confirmed.",
+    "sources": [
+      "https://www.salemunited.org/helping-hands-food-pantry",
+      "https://search.marylandaccesspoint.211md.org/search/50f778f2-9b65-5188-8c48-456c90bce7f3",
+      "https://www.icarol.info/ResultDetails.aspx?agencynum=170224&org=2046&sitenum=55291214"
+    ],
+    "reviewedAt": "2026-12-23",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{C2E7F004-D5D2-4AFB-B034-BE36AA159F96}",
+    "name": "Morning Star Baptist Church Food Pantry",
+    "address": "1600 Whitehead Court",
+    "city": "Gwynn Oak",
+    "zip": "21207",
+    "phone": "410-747-3417",
+    "cost": "Free",
+    "hours": "Mon, Tue, Thu by appointment per 211",
+    "eligibility": "211 lists Baltimore County residents and photo ID.",
+    "notes": "Call the church office to schedule pickup at the outreach center and confirm the entrance. The older county third-Saturday listing is unconfirmed. No appointment times are published by the church.",
+    "sources": [
+      "https://msbcministries.org/community-outreach/",
+      "https://search.211md.org/search/71598c56-d5a7-5a00-beca-676aeca1639e"
+    ],
+    "reviewedAt": "2026-12-23",
     "closures": [],
     "events": []
   }
