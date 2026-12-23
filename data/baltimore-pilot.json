@@ -483,5 +483,63 @@
     "reviewedAt": "2026-12-22",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{8D0E7A88-F56B-4E41-8FC1-38F01F817D48}",
+    "name": "Babcock Presbyterian Church Food Ministry",
+    "address": "8240 Loch Raven Boulevard",
+    "city": "Towson",
+    "zip": "21286",
+    "phone": "410-825-3314",
+    "cost": "Free",
+    "hours": "Second and fourth Sat 10 am–noon",
+    "eligibility": "211 lists Baltimore County residents and photo ID.",
+    "notes": "Distribution is downstairs in Taylor Chapel behind the church, accessible from Loch Ness Road. Call to confirm accessible entry, holiday exceptions and the next distribution before traveling.",
+    "sources": [
+      "https://babcockpc.org/food-ministry.php",
+      "https://search.marylandaccesspoint.211md.org/search/9efc7671-e511-588f-bc5e-c50644092b69"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{7C4088F7-A779-433F-92B9-E1665ED048C1}",
+    "name": "Middle River Baptist Church Food Pantry",
+    "address": "610 Middle River Road",
+    "city": "Middle River",
+    "zip": "21220",
+    "phone": "410-686-8810",
+    "cost": "Free",
+    "hours": "Wed 9–11 am (overlapping published hours)",
+    "eligibility": "211 lists Baltimore County residents and no required documents.",
+    "notes": "The church website lists an 8 am start; 211 and the county list 9 am. Call to confirm start time, holiday access and intake before traveling.",
+    "sources": [
+      "https://www.middleriver.org/outreach",
+      "https://www.middleriver.org/contact",
+      "https://search.211md.org/es/search/8ea997e0-1a43-50c7-9d92-4100f849b2b8"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{130013F7-CC10-4175-A1B0-8D3C5D448347}",
+    "name": "Victory Villa Baptist Church Food Pantry",
+    "address": "75 Chandelle Road",
+    "city": "Middle River",
+    "zip": "21220",
+    "phone": "410-686-0141",
+    "cost": "Free",
+    "hours": "Third Thu 4:30–6 pm per 211 and county",
+    "eligibility": "211 lists Middle River residents, photo ID and proof of residence.",
+    "notes": "The church describes a monthly meal and groceries, and invites people needing food between distributions to call. Leave a message and confirm timing, eligibility and holiday access.",
+    "sources": [
+      "https://www.vvbcministries.com/vvbc-food-pantry",
+      "https://search.211md.org/search/6c66b957-fdbd-5657-8f2c-8ca93cf69134"
+    ],
+    "reviewedAt": "2026-12-22",
+    "closures": [],
+    "events": []
   }
 ]
