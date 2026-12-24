@@ -26,9 +26,9 @@ const programs = [
   [
     'Senior Farmers Market Nutrition Program',
     'Programa de mercados agrícolas para adultos mayores',
-    'Seasonal produce assistance for adults 60 and older with limited income. The 2026 spending season ended in November. Ask your county about the next enrollment period.',
-    'Ayuda de temporada para personas de 60 años o más con ingresos limitados. El período de compras de 2026 terminó en noviembre. Consulta al condado sobre la próxima inscripción.',
-    'https://mda.maryland.gov/maryland_products/Pages/Senior-FMNP-Program-Contacts.aspx',
+    'Seasonal produce assistance for adults 60 and older with limited income. The 2026 spending season ended in November. Ask your local Area Agency on Aging about the next enrollment period.',
+    'Ayuda de temporada para personas de 60 años o más con ingresos limitados. El período de compras de 2026 terminó en noviembre. Consulta a tu agencia local para adultos mayores sobre la próxima inscripción.',
+    'https://aging.maryland.gov/about/area-agencies-aging',
   ],
 ];
 const safety =
