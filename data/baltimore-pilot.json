@@ -603,5 +603,64 @@
     "reviewedAt": "2026-12-23",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{ECC0E07B-3A73-42CB-9519-0A2D74B18E8C}",
+    "name": "Living Water Lutheran Church Community Food Pantry",
+    "address": "8912 Philadelphia Road",
+    "city": "Rosedale",
+    "zip": "21237",
+    "phone": "410-878-2400",
+    "cost": null,
+    "hours": "Third Sat 10 am–noon",
+    "eligibility": "The church invites anyone in need. Call to confirm cost and intake requirements.",
+    "notes": "The pantry is in the church house basement. Confirm the next date, holiday access and accessible entrance by phone.",
+    "sources": [
+      "https://www.livingwaterlutheran.church/",
+      "https://locator.lcms.org/church/C/1000416"
+    ],
+    "reviewedAt": "2026-12-24",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{E0A4F801-D81D-4211-B10B-3E537DB3DCA8}",
+    "name": "Prince of Peace Lutheran Church Food Pantry",
+    "address": "8212 Philadelphia Road",
+    "city": "Rosedale",
+    "zip": "21237",
+    "phone": "410-866-8766",
+    "cost": "Free",
+    "hours": "Wed 10 am–noon",
+    "eligibility": "The provider invites anyone who needs help. Lemontree lists ID and a monthly visit limit; call to confirm.",
+    "notes": "Lemontree suggests calling to arrange a visit and using the buzzer at the main entrance along the driveway. Confirm holiday exceptions before traveling.",
+    "sources": [
+      "https://www.poplutheranbaltimore.org/ministries/social-ministry.html",
+      "https://www.poplutheranbaltimore.org/",
+      "https://www.foodhelpline.org/resources/prince-of-peace-lutheran-church-2"
+    ],
+    "reviewedAt": "2026-12-24",
+    "closures": [],
+    "events": []
+  },
+  {
+    "id": "county-{E9B442CB-8273-45C0-BA19-4F17ADFB0B5F}",
+    "name": "St. Michael the Archangel Food Pantry",
+    "address": "10 Willow Avenue",
+    "city": "Baltimore",
+    "zip": "21206",
+    "phone": "410-665-1054",
+    "cost": "Free",
+    "hours": "Mon–Thu 10 am–noon",
+    "eligibility": "211 lists Baltimore County residents and photo ID.",
+    "notes": "Pickup is through the St. Michael parish office. The parish holiday notice lists Dec 24–26 office closures. Call to confirm pantry access, appointment requirements and holiday exceptions.",
+    "sources": [
+      "https://themacpastorate.org/food-pantries",
+      "https://themacpastorate.org/pastorate-office-hours",
+      "https://search.211md.org/search/e5c35ee0-a905-5550-9d20-6c55a0d6401a"
+    ],
+    "reviewedAt": "2026-12-24",
+    "closures": [],
+    "events": []
   }
 ]
