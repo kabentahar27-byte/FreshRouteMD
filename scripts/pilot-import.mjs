@@ -25,14 +25,14 @@ export function applyPilot(records, rows, now = Date.now()) {
     } = input;
     const key = normalizedAddress(address);
     if (
-      ![id, name, address, city, phone, notes].every(
+      ![id, name, city, phone, notes].every(
         (x) => typeof x === 'string' && x.trim(),
       ) ||
       !/^\d{5}$/.test(zip) ||
       !/^\d{3}-\d{3}-\d{4}$/.test(phone) ||
-      !key ||
+      (address !== null && (typeof address !== 'string' || !key)) ||
       seen.has(id) ||
-      addresses.has(key) ||
+      (key && addresses.has(key)) ||
       !Array.isArray(sources) ||
       !sources.length ||
       !sources.every(
@@ -42,7 +42,7 @@ export function applyPilot(records, rows, now = Date.now()) {
     )
       throw Error('Invalid or duplicate pilot location ' + id);
     seen.add(id);
-    addresses.add(key);
+    if (key) addresses.add(key);
     const schedule = validateSchedule(
       {
         status: hours || events?.length ? 'published' : 'last-known',
@@ -59,6 +59,7 @@ export function applyPilot(records, rows, now = Date.now()) {
       throw Error('Pilot identity conflict ' + id);
     const sameAddress =
       existing &&
+      key &&
       normalizedAddress(existing.address) === key &&
       existing.zip === zip;
     const category = 'Food Pantry';

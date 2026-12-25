@@ -11,7 +11,13 @@ assert.equal(resources.length, rows.length);
 for (const r of resources) {
   validateResource(r);
   for (const mode of ['walking', 'transit', 'driving']) {
-    const params = new URL(travelDirections(r, mode)).searchParams;
+    const url = travelDirections(r, mode);
+    if (r.address === null) {
+      assert.equal(url, null);
+      assert.equal(r.coordinates, null);
+      continue;
+    }
+    const params = new URL(url).searchParams;
     assert.equal(params.get('travelmode'), mode);
     assert.equal(
       params.get('destination'),

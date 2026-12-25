@@ -63,14 +63,15 @@
     "phone": "410-285-4674",
     "cost": null,
     "hours": "Mon, Wed, Thu, Fri 9–10:45 am and 1–2:45 pm",
-    "eligibility": "Income-qualified Baltimore County households. Check signup documents on the pantry page.",
-    "notes": "Bring bags. One adult shops. Sign in before session ends. Capacity or weather can shorten service.",
+    "eligibility": "Income-qualified Baltimore County households. For first registration, the head of household attends with ID and proof of address. Check the provider checklist for income and household documents.",
+    "notes": "Pantry registration materials describe service every 30 days. Bring bags. One adult shops. Sign in before the session ends. Capacity or weather can shorten service.",
     "sources": [
       "https://www.canconnects.org/food-pantry",
       "https://www.canconnects.org/office-locations",
-      "https://static.wixstatic.com/media/bc52ba_d47ec2e73df348bd8acd1da88945c62f~mv2.png"
+      "https://static.wixstatic.com/media/bc52ba_d47ec2e73df348bd8acd1da88945c62f~mv2.png",
+      "https://www.canconnects.org/_files/ugd/bc52ba_66b5a2dc4a3a447ab737d9d2cb47b94f.pdf"
     ],
-    "reviewedAt": "2026-12-20",
+    "reviewedAt": "2026-12-24",
     "closures": [
       [
         "2026-12-23",
@@ -662,5 +663,32 @@
     "reviewedAt": "2026-12-24",
     "closures": [],
     "events": []
+  },
+  {
+    "id": "county-{A458C77E-2626-4756-8708-A6195A194A12}",
+    "name": "Catonsville Emergency Assistance Food Pantry",
+    "address": null,
+    "city": "Catonsville",
+    "zip": "21228",
+    "phone": "410-747-4357",
+    "cost": null,
+    "hours": null,
+    "eligibility": "Income-eligible households in Greater Catonsville may register for monthly groceries. The provider lists weekly shelf-stable food for people who are unhoused, with no service-area requirement for that group.",
+    "notes": "Call or use the provider intake form to arrange an appointment and confirm the pickup location. The former pantry at 25 Bloomsbury Avenue was demolished, and 23 Bloomsbury is the administrative office. The holiday notice says services resume January 4. Call before traveling.",
+    "sources": [
+      "https://catonsvillehelp.org/",
+      "https://catonsvillehelp.org/foodassistance/",
+      "https://catonsvillehelp.org/contact/",
+      "https://catonsvillehelp.org/news/"
+    ],
+    "reviewedAt": "2026-12-24",
+    "closures": [
+      [
+        "2026-12-24",
+        "2027-01-03"
+      ]
+    ],
+    "events": [],
+    "reopens": "2027-01-04"
   }
 ]
