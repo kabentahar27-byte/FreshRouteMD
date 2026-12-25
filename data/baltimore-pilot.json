@@ -690,5 +690,23 @@
     ],
     "events": [],
     "reopens": "2027-01-04"
+  },
+  {
+    "id": "county-{66944CDC-F6CE-4649-82AE-17BFC9FF4A8E}",
+    "name": "St. Matthew UMC Our Community Feeding Others Food Pantry",
+    "address": "101 Avon Beach Road",
+    "city": "Turner Station",
+    "zip": "21222",
+    "phone": "410-285-4466",
+    "cost": "Free",
+    "hours": "Second through fifth Sat 10–11:30 am",
+    "eligibility": "Baltimore City and County residents. Household lead must be at least 18. New households can register on site.",
+    "notes": "The provider asks visitors to arrive at or after 10 am and may close early if supplies run out. Call to confirm holiday exceptions and pickup details.",
+    "sources": [
+      "https://www.stmatthewts.org/ministries/our-community-feeding-others"
+    ],
+    "reviewedAt": "2026-12-25",
+    "closures": [],
+    "events": []
   }
 ]
