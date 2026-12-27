@@ -28,7 +28,8 @@ jobs:
         run: node scripts/import-resources.mjs --offline
       - name: Refresh government resource listings
         run: node scripts/import-resources.mjs
-        continue-on-error: true
+        # Scheduled runs must keep the published directory if the source is unavailable.
+        continue-on-error: ${{ github.event_name != 'schedule' }}
       - name: Verify data and application
         run: |
           node tests/resource-integrity.mjs
